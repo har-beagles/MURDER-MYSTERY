@@ -1,0 +1,1816 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>THE GRAND ECLIPSE 3D: เงามรณะในโรงแรมมืด</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Three.js r128 -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Noto+Serif+Thai:wght@600;700&family=Sarabun:wght@300;400;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    * {
+      box-sizing: border-box;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      background-color: #060508;
+      color: #f3e8d2;
+      font-family: 'Sarabun', sans-serif;
+      touch-action: none;
+    }
+    .font-title { font-family: 'Cinzel', 'Noto Serif Thai', serif; }
+    .font-serif-th { font-family: 'Noto Serif Thai', serif; }
+
+    #game-container {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100dvh;
+      z-index: 1;
+    }
+    #game-container canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+    }
+
+    /* Danger Red Vignette */
+    #danger-vignette {
+      pointer-events: none;
+      position: fixed;
+      inset: 0;
+      z-index: 12;
+      background: radial-gradient(circle at center, transparent 42%, rgba(185, 16, 16, 0.82) 100%);
+      opacity: 0;
+      transition: opacity 0.12s linear;
+    }
+
+    /* Closet Slats Overlay when hiding */
+    #closet-overlay {
+      pointer-events: none;
+      position: fixed;
+      inset: 0;
+      z-index: 11;
+      background: repeating-linear-gradient(
+        to bottom,
+        rgba(8, 6, 4, 0.88) 0px,
+        rgba(8, 6, 4, 0.88) 16px,
+        rgba(8, 6, 4, 0.25) 16px,
+        rgba(8, 6, 4, 0.25) 26px
+      );
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    .glass-hud {
+      background: rgba(12, 10, 14, 0.82);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(212, 175, 55, 0.38);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65);
+    }
+
+    .action-btn-glow {
+      background: linear-gradient(135deg, #f59e0b, #d97706) !important;
+      color: #0b0907 !important;
+      border-color: #fef08a !important;
+      box-shadow: 0 0 22px rgba(245, 158, 11, 0.75) !important;
+    }
+
+    @keyframes pulseSlow {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.03); }
+    }
+    .animate-pulse-slow { animation: pulseSlow 2.4s ease-in-out infinite; }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== 3D WEBGL CONTAINER ==================== -->
+  <div id="game-container"></div>
+  <div id="closet-overlay"></div>
+  <div id="danger-vignette"></div>
+
+  <!-- ==================== TITLE SCREEN ==================== -->
+  <div id="title-screen" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[radial-gradient(circle_at_center,#1d1216_0%,#060508_78%)] overflow-y-auto">
+    <div class="glass-hud rounded-2xl max-w-2xl w-full p-5 sm:p-8 space-y-5 text-center my-auto">
+      <div class="space-y-1.5">
+        <div class="inline-block px-3 py-1 rounded-full text-[11px] tracking-widest uppercase bg-red-950/75 border border-amber-500/40 text-amber-300">
+          3D Third-Person Stealth Horror & Mystery
+        </div>
+        <h1 class="font-title text-3xl sm:text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-amber-400 to-amber-600 tracking-wider">
+          THE GRAND ECLIPSE 3D
+        </h1>
+        <p class="font-serif-th text-base sm:text-xl text-amber-300 font-bold">
+          เงามรณะในโรงแรมมืด
+        </p>
+        <p class="text-xs sm:text-sm text-stone-300 max-w-lg mx-auto leading-relaxed">
+          โรงแรมหรูไฟดับสนิทในคืนพายุ ฆาตกรเงากำลังเดินล่าอยู่ในโถงมืด ใช้ไฟฉาย 3D ค้นหา <span class="text-amber-300 font-bold">เบาะแส 5 ชิ้น</span> หลบในตู้เสื้อผ้า และวิ่งกลับมากด <span class="text-red-400 font-bold">กริ่งทองคำที่ล็อบบี้</span> เพื่อชี้ตัวคนร้าย!
+        </p>
+      </div>
+
+      <!-- Controls Info -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px] text-left bg-black/50 p-3 rounded-xl border border-amber-500/25">
+        <div><span class="text-amber-400 font-bold">📱 มือถือ</span><div class="text-stone-400">จอยซ้าย + ปุ่มขวา</div></div>
+        <div><span class="text-amber-400 font-bold">⌨️ WASD / ลูกศร</span><div class="text-stone-400">เดิน + เมาส์หันไฟฉาย</div></div>
+        <div><span class="text-amber-400 font-bold">🔦 F / คลิกขวา</span><div class="text-stone-400">เปิด-ปิดไฟฉาย</div></div>
+        <div><span class="text-amber-400 font-bold">🚪 E / Space</span><div class="text-stone-400">เก็บของ / ซ่อนในตู้</div></div>
+      </div>
+
+      <!-- Difficulty -->
+      <div class="flex flex-wrap items-center justify-center gap-2.5">
+        <span class="text-xs text-stone-400">ระดับความยาก:</span>
+        <button id="diff-normal" onclick="setDifficulty('normal')" class="px-4 py-2 rounded-xl text-xs font-bold bg-amber-500 text-black border border-amber-300 transition">
+          🔦 ปกติ (Normal)
+        </button>
+        <button id="diff-hard" onclick="setDifficulty('hard')" class="px-4 py-2 rounded-xl text-xs font-bold bg-stone-900 text-stone-300 border border-stone-700 hover:border-red-500 transition">
+          🩸 โหด (Nightmare)
+        </button>
+      </div>
+
+      <button onclick="startGame()" class="w-full sm:w-auto px-10 py-3.5 rounded-xl bg-gradient-to-r from-red-800 via-red-700 to-amber-700 hover:brightness-110 text-white font-bold text-base shadow-2xl border border-amber-400/60 transition transform hover:scale-105 active:scale-95 animate-pulse-slow">
+        🚪 เข้าสู่โรงแรมมืด 3D (เริ่มเกม)
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== IN-GAME HUD ==================== -->
+  <div id="hud-layer" class="hidden fixed inset-0 z-20 pointer-events-none">
+    <!-- Top Compact Bar -->
+    <div class="absolute top-2.5 inset-x-2.5 sm:top-3 sm:inset-x-4 flex items-start justify-between gap-2">
+      <!-- Top Left: Clues + Bars -->
+      <div class="glass-hud rounded-xl p-2.5 sm:p-3 w-44 sm:w-56 space-y-1.5 pointer-events-auto">
+        <div class="flex items-center justify-between">
+          <span class="text-[11px] sm:text-xs font-bold text-amber-300">🔍 เบาะแส</span>
+          <span id="hud-clues" class="font-mono text-xs sm:text-sm font-extrabold text-white">0 / 5</span>
+        </div>
+
+        <!-- Stamina -->
+        <div class="space-y-0.5">
+          <div class="flex justify-between text-[10px] text-stone-300">
+            <span>⚡ ความอึด</span>
+            <span id="hud-stamina-txt">100%</span>
+          </div>
+          <div class="w-full h-1.5 bg-stone-900 rounded-full overflow-hidden border border-stone-700">
+            <div id="hud-stamina-bar" class="h-full bg-emerald-400" style="width:100%"></div>
+          </div>
+        </div>
+
+        <!-- Battery -->
+        <div class="space-y-0.5">
+          <div class="flex justify-between text-[10px] text-stone-300">
+            <span>🔦 แบตไฟฉาย</span>
+            <span id="hud-battery-txt">100%</span>
+          </div>
+          <div class="w-full h-1.5 bg-stone-900 rounded-full overflow-hidden border border-stone-700">
+            <div id="hud-battery-bar" class="h-full bg-amber-400" style="width:100%"></div>
+          </div>
+        </div>
+
+        <div id="hud-status" class="text-center text-[10px] sm:text-[11px] font-bold py-0.5 rounded bg-stone-900/90 border border-stone-700 text-stone-300 truncate">
+          สถานะ: ปกติ
+        </div>
+      </div>
+
+      <!-- Top Right: Buttons + Toggleable Mini-Map -->
+      <div class="flex flex-col items-end gap-1.5 pointer-events-auto">
+        <div class="flex flex-wrap justify-end gap-1.5">
+          <button onclick="toggleNotebook()" class="glass-hud px-2.5 py-1.5 rounded-xl text-[11px] sm:text-xs font-bold text-amber-300 hover:bg-amber-500/20 active:scale-95 transition">
+            📖 สมุด
+          </button>
+          <button onclick="toggleMinimap()" class="glass-hud px-2.5 py-1.5 rounded-xl text-[11px] sm:text-xs font-bold text-amber-300 hover:bg-amber-500/20 active:scale-95 transition">
+            🗺️ แผนที่
+          </button>
+          <button onclick="toggleTouchControls()" class="glass-hud px-2.5 py-1.5 rounded-xl text-[11px] sm:text-xs font-bold text-amber-300 hover:bg-amber-500/20 active:scale-95 transition" title="เปิด/ปิดปุ่มสัมผัสมือถือ">
+            🎮 จอย
+          </button>
+          <button id="btn-audio" onclick="AudioSys.toggleMute()" class="glass-hud px-2.5 py-1.5 rounded-xl text-[11px] sm:text-xs font-bold text-amber-300 hover:bg-amber-500/20 active:scale-95 transition">
+            🔊 BGM
+          </button>
+        </div>
+
+        <!-- Mini-Map -->
+        <div id="minimap-wrap" class="glass-hud rounded-xl p-1">
+          <canvas id="minimap-canvas" width="133" height="119" class="block rounded-lg bg-black/90"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- Objective & Zone Pill (Top Center on wide screens, below bars on mobile) -->
+    <div id="hud-objective" class="hidden sm:block absolute top-3 left-1/2 -translate-x-1/2 glass-hud px-4 py-1.5 rounded-full text-xs font-semibold text-amber-200 whitespace-nowrap">
+      เป้าหมาย: ค้นหาเบาะแส 5 ชิ้นตามห้องต่างๆ
+    </div>
+
+    <!-- Desktop Interaction Prompt -->
+    <div id="interact-prompt" class="hidden absolute bottom-24 sm:bottom-8 left-1/2 -translate-x-1/2 glass-hud px-5 py-2 rounded-full text-xs sm:text-sm font-bold text-amber-300 border-amber-400/80 shadow-2xl whitespace-nowrap">
+      [E] โต้ตอบ
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toast-box" class="fixed top-28 sm:top-16 left-1/2 -translate-x-1/2 z-40 flex flex-col gap-1.5 items-center pointer-events-none w-full max-w-sm px-4"></div>
+
+    <!-- ==================== MOBILE TOUCH CONTROLS ==================== -->
+    <div id="mobile-controls" class="hidden fixed inset-x-0 bottom-3 sm:bottom-5 px-4 sm:px-6 flex items-end justify-between pointer-events-none z-30">
+      <!-- Bottom-Left Virtual Analog Joystick -->
+      <div id="joystick-zone" class="pointer-events-auto relative w-32 h-32 rounded-full bg-black/45 border-2 border-amber-400/45 backdrop-blur-sm shadow-2xl">
+        <div class="absolute inset-4 rounded-full border border-amber-400/20 pointer-events-none"></div>
+        <div id="joystick-knob" class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-gradient-to-br from-amber-300 to-amber-600 border-2 border-white shadow-xl pointer-events-none"></div>
+      </div>
+
+      <!-- Bottom-Right Thumb Action Buttons -->
+      <div class="pointer-events-auto flex flex-col items-end gap-2.5">
+        <div class="flex items-center gap-2.5">
+          <button id="mob-btn-flash" class="w-14 h-14 rounded-full glass-hud text-amber-300 font-bold text-[11px] flex flex-col items-center justify-center active:scale-90 transition">
+            <span class="text-base leading-none">🔦</span><span>ไฟฉาย</span>
+          </button>
+          <button id="mob-btn-sprint" class="w-14 h-14 rounded-full glass-hud text-emerald-300 font-bold text-[11px] flex flex-col items-center justify-center active:scale-90 transition">
+            <span class="text-base leading-none">🏃</span><span>วิ่ง</span>
+          </button>
+        </div>
+        <button id="mob-btn-interact" class="w-20 h-20 rounded-full glass-hud text-stone-300 font-extrabold text-xs border-2 border-amber-500/40 flex flex-col items-center justify-center text-center leading-tight px-1 active:scale-90 transition">
+          <span id="mob-interact-icon" class="text-lg leading-none mb-0.5">✋</span>
+          <span id="mob-interact-label">สำรวจ</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== EVIDENCE NOTEBOOK MODAL ==================== -->
+  <div id="notebook-modal" class="hidden fixed inset-0 z-40 bg-black/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+    <div class="glass-hud rounded-2xl max-w-3xl w-full p-4 sm:p-6 max-h-[88dvh] overflow-y-auto space-y-4">
+      <div class="flex items-center justify-between border-b border-amber-500/30 pb-3">
+        <div>
+          <h2 class="font-serif-th text-lg sm:text-xl font-bold text-amber-300">📖 สมุดเบาะแส & รายชื่อผู้ต้องสงสัย</h2>
+          <p class="text-[11px] sm:text-xs text-stone-400">ระบบจะขีดฆ่าผู้บริสุทธิ์ที่ไม่ตรงกับเบาะแสออกให้อัตโนมัติ</p>
+        </div>
+        <button onclick="toggleNotebook()" class="px-3 py-1.5 rounded-lg bg-stone-800 hover:bg-stone-700 text-stone-200 text-xs font-bold">ปิด</button>
+      </div>
+
+      <div>
+        <h3 class="text-xs font-bold text-amber-400 mb-2">เบาะแสที่พบแล้ว (<span id="nb-clue-count">0</span>/5)</h3>
+        <div id="nb-clues-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs"></div>
+      </div>
+
+      <div>
+        <h3 class="text-xs font-bold text-amber-400 mb-2">ผู้ต้องสงสัยทั้ง 6 คนในโรงแรม</h3>
+        <div id="nb-suspects-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== ACCUSATION MODAL (LOBBY BELL) ==================== -->
+  <div id="accuse-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-4">
+    <div class="glass-hud rounded-2xl max-w-2xl w-full p-5 sm:p-6 max-h-[90dvh] overflow-y-auto space-y-4 border-amber-400">
+      <div class="text-center space-y-1">
+        <div class="text-3xl">🔔</div>
+        <h2 class="font-serif-th text-xl sm:text-2xl font-bold text-amber-300">สั่นกริ่งทองคำ — ชี้ตัวฆาตกร!</h2>
+        <p class="text-xs text-stone-300">คุณรวบรวมเบาะแสครบ 5 ชิ้นแล้ว จงเลือกตัวตนที่แท้จริงของฆาตกรเงา</p>
+      </div>
+      <div id="accuse-clue-summary" class="bg-black/60 rounded-xl p-3 border border-amber-500/30 text-xs text-amber-200 space-y-1"></div>
+      <div id="accuse-suspects-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+    </div>
+  </div>
+
+  <!-- ==================== END SCREEN (VICTORY / GAME OVER) ==================== -->
+  <div id="end-modal" class="hidden fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="glass-hud rounded-2xl max-w-md w-full p-6 text-center space-y-4 border-amber-500/50">
+      <div id="end-icon" class="text-5xl">🏆</div>
+      <h2 id="end-title" class="font-serif-th text-2xl font-bold text-amber-300">ไขคดีสำเร็จ!</h2>
+      <p id="end-desc" class="text-sm text-stone-300 leading-relaxed"></p>
+      <div id="end-stats" class="text-xs text-amber-200 font-semibold"></div>
+      <div id="end-truth" class="bg-black/60 rounded-xl p-3.5 text-left text-xs text-stone-300 border border-amber-500/30 space-y-1"></div>
+      <button onclick="restartToTitle()" class="w-full py-3 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:brightness-110 text-black font-bold text-sm shadow-lg active:scale-95 transition">
+        🔄 เล่นรอบใหม่ (สุ่มคดีใหม่)
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== 3D GAME ENGINE ==================== -->
+  <script>
+    /* =========================================================================
+       1. PROCEDURAL EGYPTIAN-NOIR SUSPENSE AUDIO (WEB AUDIO API)
+       ========================================================================= */
+    const AudioSys = {
+      ctx: null,
+      muted: false,
+      bgmStarted: false,
+      masterGain: null,
+      bgmGain: null,
+      chaseMode: false,
+      seqTimer: null,
+      step: 0,
+      heartbeatTimer: 0,
+      // D Hijaz scale for Egyptian-noir mystery tension
+      hijazNotes: [293.66, 311.13, 369.99, 392.00, 440.00, 466.16, 554.37, 587.33],
+
+      init() {
+        if (!this.ctx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return;
+          this.ctx = new AC();
+          this.masterGain = this.ctx.createGain();
+          this.masterGain.gain.value = this.muted ? 0 : 1;
+          this.masterGain.connect(this.ctx.destination);
+
+          this.bgmGain = this.ctx.createGain();
+          this.bgmGain.gain.value = 0.34;
+          this.bgmGain.connect(this.masterGain);
+        }
+        if (this.ctx.state === 'suspended') this.ctx.resume().catch(() => {});
+      },
+
+      startBGM() {
+        this.init();
+        if (!this.ctx || this.bgmStarted) return;
+        this.bgmStarted = true;
+
+        const now = this.ctx.currentTime;
+        const osc1 = this.ctx.createOscillator();
+        const osc2 = this.ctx.createOscillator();
+        const filter = this.ctx.createBiquadFilter();
+        const gain = this.ctx.createGain();
+
+        osc1.type = 'sawtooth'; osc1.frequency.value = 36.71; // D1
+        osc2.type = 'triangle'; osc2.frequency.value = 55.00; // A1
+        filter.type = 'lowpass'; filter.frequency.value = 130;
+        gain.gain.value = 0.28;
+
+        osc1.connect(filter); osc2.connect(filter);
+        filter.connect(gain); gain.connect(this.bgmGain);
+        osc1.start(now); osc2.start(now);
+
+        this.restartSeq();
+      },
+
+      restartSeq() {
+        if (this.seqTimer) clearInterval(this.seqTimer);
+        const ms = this.chaseMode ? 240 : 560;
+        this.seqTimer = setInterval(() => this.tickBGM(), ms);
+      },
+
+      setChase(isChase) {
+        if (this.chaseMode === isChase) return;
+        this.chaseMode = isChase;
+        if (this.bgmStarted) this.restartSeq();
+      },
+
+      tickBGM() {
+        if (!this.ctx || this.muted) return;
+        const now = this.ctx.currentTime;
+        if (this.chaseMode) {
+          const osc = this.ctx.createOscillator();
+          const g = this.ctx.createGain();
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(this.step % 2 === 0 ? 73.42 : 77.78, now);
+          g.gain.setValueAtTime(0.2, now);
+          g.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+          osc.connect(g); g.connect(this.bgmGain);
+          osc.start(now); osc.stop(now + 0.2);
+        } else if (Math.random() < 0.45) {
+          const f = this.hijazNotes[Math.floor(Math.random() * this.hijazNotes.length)];
+          const osc = this.ctx.createOscillator();
+          const filter = this.ctx.createBiquadFilter();
+          const g = this.ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(f, now);
+          filter.type = 'lowpass';
+          filter.frequency.setValueAtTime(1600, now);
+          filter.frequency.exponentialRampToValueAtTime(350, now + 0.7);
+          g.gain.setValueAtTime(0.14, now);
+          g.gain.exponentialRampToValueAtTime(0.001, now + 0.85);
+          osc.connect(filter); filter.connect(g); g.connect(this.bgmGain);
+          osc.start(now); osc.stop(now + 0.9);
+        }
+        this.step++;
+      },
+
+      toggleMute() {
+        this.muted = !this.muted;
+        if (this.masterGain && this.ctx) {
+          this.masterGain.gain.setTargetAtTime(this.muted ? 0 : 1, this.ctx.currentTime, 0.05);
+        }
+        document.getElementById('btn-audio').textContent = this.muted ? '🔇 BGM' : '🔊 BGM';
+      },
+
+      playTone(freq, type, dur, vol, delay = 0) {
+        if (this.muted || !this.ctx) return;
+        const t = this.ctx.currentTime + delay;
+        const osc = this.ctx.createOscillator();
+        const g = this.ctx.createGain();
+        osc.type = type; osc.frequency.setValueAtTime(freq, t);
+        g.gain.setValueAtTime(vol, t);
+        g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+        osc.connect(g); g.connect(this.masterGain);
+        osc.start(t); osc.stop(t + dur);
+      },
+
+      heartbeat(intensity) {
+        if (this.muted || !this.ctx) return;
+        const v = Math.min(0.45, 0.12 + intensity * 0.34);
+        this.playTone(60, 'sine', 0.12, v, 0);
+        this.playTone(48, 'sine', 0.16, v * 0.8, 0.14);
+      },
+      flashlight() { this.playTone(960, 'square', 0.03, 0.12, 0); },
+      clue() {
+        this.playTone(587.33, 'triangle', 0.14, 0.16, 0);
+        this.playTone(739.99, 'triangle', 0.14, 0.16, 0.09);
+        this.playTone(880.00, 'sine', 0.32, 0.18, 0.18);
+      },
+      closet() {
+        this.playTone(125, 'sawtooth', 0.18, 0.1, 0);
+        this.playTone(88, 'triangle', 0.22, 0.1, 0.1);
+      },
+      bell() {
+        this.playTone(1174.66, 'sine', 0.9, 0.26, 0);
+        this.playTone(2349.32, 'sine', 0.5, 0.1, 0);
+      },
+      chaseSting() {
+        this.playTone(185, 'sawtooth', 0.45, 0.22, 0);
+        this.playTone(196, 'sawtooth', 0.45, 0.22, 0.02);
+      },
+      caught() {
+        this.playTone(110, 'sawtooth', 0.6, 0.3, 0);
+        this.playTone(103.8, 'sawtooth', 0.7, 0.3, 0.05);
+        this.playTone(73.4, 'square', 0.8, 0.25, 0.15);
+      }
+    };
+
+    /* =========================================================================
+       2. 6 HOTEL SUSPECTS & 5 TRAIT CATEGORIES (100% LOGICALLY SOLVABLE)
+       ========================================================================= */
+    const SUSPECTS = [
+      {
+        id: 'wit', name: 'ดร.วิชญ์', avatar: '🧑‍🔬',
+        traits: {
+          gender: 'ชาย', status: 'แขก VIP', vault: 'มีสิทธิ์เข้าห้องนิรภัย',
+          shoes: 'รองเท้าหนัง', scent: 'น้ำหอมกลิ่นไม้จันทน์'
+        }
+      },
+      {
+        id: 'lalin', name: 'ลลิน', avatar: '💃',
+        traits: {
+          gender: 'หญิง', status: 'แขก VIP', vault: 'มีสิทธิ์เข้าห้องนิรภัย',
+          shoes: 'รองเท้าส้นสูง', scent: 'น้ำหอมกลิ่นกุหลาบ'
+        }
+      },
+      {
+        id: 'mark', name: 'เชฟมาร์ค', avatar: '👨‍🍳',
+        traits: {
+          gender: 'ชาย', status: 'พนักงาน', vault: 'ไม่มีสิทธิ์ห้องนิรภัย',
+          shoes: 'รองเท้าบูทครัว', scent: 'กลิ่นเครื่องเทศ'
+        }
+      },
+      {
+        id: 'proud', name: 'พราว', avatar: '🕵️‍♀️',
+        traits: {
+          gender: 'หญิง', status: 'แขกทั่วไป', vault: 'ไม่มีสิทธิ์ห้องนิรภัย',
+          shoes: 'รองเท้าผ้าใบ', scent: 'น้ำหอมกลิ่นกุหลาบ'
+        }
+      },
+      {
+        id: 'kong', name: 'ก้อง', avatar: '🤵',
+        traits: {
+          gender: 'ชาย', status: 'พนักงาน', vault: 'มีสิทธิ์เข้าห้องนิรภัย',
+          shoes: 'รองเท้าหนัง', scent: 'กลิ่นกาแฟ'
+        }
+      },
+      {
+        id: 'thee', name: 'ธีร์', avatar: '👨‍⚖️',
+        traits: {
+          gender: 'ชาย', status: 'แขก VIP', vault: 'ไม่มีสิทธิ์ห้องนิรภัย',
+          shoes: 'รองเท้าหนัง', scent: 'น้ำหอมกลิ่นไม้จันทน์'
+        }
+      }
+    ];
+
+    const TRAIT_META = [
+      { key: 'gender', label: 'หลักฐานรูปร่าง/เพศ', desc: v => `ภาพเงาจากกระจกบ่งชี้ว่าคนร้ายเป็น "${v}"` },
+      { key: 'status', label: 'ป้ายสถานะในโรงแรม',  desc: v => `พบป้ายระบุสถานะ "${v}" ตกอยู่ในจุดเกิดเหตุ` },
+      { key: 'vault',  label: 'บันทึกสิทธิ์ห้องนิรภัย', desc: v => `ระบบบันทึกว่าผู้ต้องสงสัย "${v}"` },
+      { key: 'shoes',  label: 'รอยรองเท้าเปื้อนฝุ่น', desc: v => `พบรอย "${v}" ชัดเจนบนพรมทางเดิน` },
+      { key: 'scent',  label: 'กลิ่นตกค้างในอากาศ',  desc: v => `มี "${v}" ลอยคลุ้งอยู่ในบริเวณนี้` }
+    ];
+
+    /* =========================================================================
+       3. 3D HOTEL GRID MAP (19 COLS x 17 ROWS, TILE = 3.0 UNITS)
+       0 = Wall, 1 = Corridor Carpet, 2 = Room Floor, 3 = Lobby Marble
+       ========================================================================= */
+    const TILE = 3.0;
+    const COLS = 19;
+    const ROWS = 17;
+    const WALL_H = 3.4;
+
+    const ROOM_DEFS = [
+      { id: 'dining',   name: 'ห้องอาหาร',   x1: 1,  y1: 1,  x2: 5,  y2: 4 },
+      { id: 'kitchen',  name: 'ห้องครัว',    x1: 7,  y1: 1,  x2: 11, y2: 4 },
+      { id: 'security', name: 'ห้อง รปภ.',   x1: 13, y1: 1,  x2: 17, y2: 4 },
+      { id: 'r101',     name: 'ห้อง 101',    x1: 1,  y1: 7,  x2: 5,  y2: 10 },
+      { id: 'vault',    name: 'ห้องนิรภัย',  x1: 7,  y1: 7,  x2: 11, y2: 10 },
+      { id: 'r102',     name: 'ห้อง 102',    x1: 13, y1: 7,  x2: 17, y2: 10 },
+      { id: 'r103',     name: 'ห้อง 103',    x1: 1,  y1: 13, x2: 5,  y2: 15 },
+      { id: 'lobby',    name: 'ล็อบบี้',     x1: 7,  y1: 13, x2: 17, y2: 15 }
+    ];
+
+    let mapGrid = [];
+    let closets = [];
+    let bellWorldPos = { x: 0, z: 0 };
+
+    function tileToWorld(c, r) {
+      return {
+        x: (c - COLS / 2 + 0.5) * TILE,
+        z: (r - ROWS / 2 + 0.5) * TILE
+      };
+    }
+
+    function worldToTile(x, z) {
+      return {
+        c: Math.floor(x / TILE + COLS / 2),
+        r: Math.floor(z / TILE + ROWS / 2)
+      };
+    }
+
+    function isWall(c, r) {
+      if (c < 0 || c >= COLS || r < 0 || r >= ROWS) return true;
+      return mapGrid[r][c] === 0;
+    }
+
+    function buildMapGrid() {
+      mapGrid = Array.from({ length: ROWS }, () => Array(COLS).fill(0));
+
+      // Looping corridors: rows 5, 6 and 11, 12; cols 6 and 12
+      for (let c = 1; c < COLS - 1; c++) {
+        mapGrid[5][c] = 1; mapGrid[6][c] = 1;
+        mapGrid[11][c] = 1; mapGrid[12][c] = 1;
+      }
+      for (let r = 1; r < ROWS - 1; r++) {
+        mapGrid[r][6] = 1;
+        mapGrid[r][12] = 1;
+      }
+
+      // Carve rooms
+      ROOM_DEFS.forEach(rm => {
+        for (let r = rm.y1; r <= rm.y2; r++) {
+          for (let c = rm.x1; c <= rm.x2; c++) {
+            mapGrid[r][c] = rm.id === 'lobby' ? 3 : 2;
+          }
+        }
+      });
+
+      // Add thin partition walls with doorways between rooms and corridors
+      const wallH = (r, c1, c2, doorC) => {
+        for (let c = c1; c <= c2; c++) {
+          if (c === doorC || c === doorC + 1) continue;
+          mapGrid[r][c] = 0;
+        }
+      };
+      const wallV = (c, r1, r2, doorR) => {
+        for (let r = r1; r <= r2; r++) {
+          if (r === doorR) continue;
+          mapGrid[r][c] = 0;
+        }
+      };
+
+      // Top rooms bottom walls (row 4)
+      wallH(4, 1, 5, 3);
+      wallH(4, 7, 11, 9);
+      wallH(4, 13, 17, 15);
+
+      // Middle rooms top (row 7) & bottom (row 10)
+      wallH(7, 1, 5, 3);  wallH(10, 1, 5, 3);
+      wallH(7, 7, 11, 9); wallH(10, 7, 11, 9);
+      wallH(7, 13, 17, 15); wallH(10, 13, 17, 15);
+
+      // Bottom rooms top wall (row 13)
+      wallH(13, 1, 5, 3);
+      wallH(13, 7, 17, 11); // Wide lobby entrance
+
+      // Closets (6 wooden gold-trimmed wardrobes placed inside rooms)
+      const closetTiles = [
+        { c: 1, r: 1 },  // Dining
+        { c: 11, r: 1 }, // Kitchen
+        { c: 17, r: 1 }, // Security
+        { c: 1, r: 8 },  // R101
+        { c: 17, r: 8 }, // R102
+        { c: 1, r: 15 }  // R103
+      ];
+      closets = closetTiles.map(t => {
+        const w = tileToWorld(t.c, t.r);
+        return { x: w.x, z: w.z, c: t.c, r: t.r };
+      });
+
+      bellWorldPos = tileToWorld(12, 15);
+    }
+
+    /* =========================================================================
+       4. THREE.JS SCENE, LIGHTING, 3D MAP, PLAYER & KILLER MODELS
+       ========================================================================= */
+    let scene, camera, renderer;
+    let worldGroup = null;
+    let playerGroup, playerLimbs, playerFlashlight, playerFlashTarget, playerBeamMesh;
+    let killerGroup, killerLimbs, killerAuraLight;
+    let clueMeshes = [];
+    let pulseRings = [];
+    let lobbyLights = [];
+
+    function initThree() {
+      const container = document.getElementById('game-container');
+      scene = new THREE.Scene();
+      scene.background = new THREE.Color(0x060508);
+      scene.fog = new THREE.FogExp2(0x060508, 0.044);
+
+      camera = new THREE.PerspectiveCamera(54, window.innerWidth / window.innerHeight, 0.1, 100);
+
+      renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      container.innerHTML = '';
+      container.appendChild(renderer.domElement);
+
+      // Subtle dark ambient light
+      const ambient = new THREE.AmbientLight(0x2a2433, 0.45);
+      scene.add(ambient);
+
+      window.addEventListener('resize', onResize);
+      onResize();
+    }
+
+    function onResize() {
+      if (!renderer || !camera) return;
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      camera.aspect = w / h;
+      // Slightly wider FOV on portrait mobile for better situational awareness
+      camera.fov = w < h ? 62 : 52;
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h);
+    }
+
+    function build3DWorld() {
+      if (worldGroup) scene.remove(worldGroup);
+      worldGroup = new THREE.Group();
+      scene.add(worldGroup);
+      clueMeshes = [];
+      pulseRings = [];
+      lobbyLights = [];
+
+      // Floor Plane
+      const floorW = COLS * TILE;
+      const floorH = ROWS * TILE;
+      const baseFloor = new THREE.Mesh(
+        new THREE.PlaneGeometry(floorW, floorH),
+        new THREE.MeshStandardMaterial({ color: 0x161215, roughness: 0.9 })
+      );
+      baseFloor.rotation.x = -Math.PI / 2;
+      worldGroup.add(baseFloor);
+
+      // Reusable Geometries & Materials
+      const wallGeo = new THREE.BoxGeometry(TILE, WALL_H, TILE);
+      const trimGeo = new THREE.BoxGeometry(TILE + 0.06, 0.18, TILE + 0.06);
+      const carpetGeo = new THREE.PlaneGeometry(TILE, TILE);
+
+      const wallMat = new THREE.MeshStandardMaterial({ color: 0x1a151b, roughness: 0.85, metalness: 0.15 });
+      const goldMat = new THREE.MeshStandardMaterial({ color: 0xd4af37, roughness: 0.35, metalness: 0.75 });
+      const carpetMat = new THREE.MeshStandardMaterial({ color: 0x45141b, roughness: 0.95 });
+      const roomFloorMat = new THREE.MeshStandardMaterial({ color: 0x241c16, roughness: 0.85 });
+      const lobbyFloorMat = new THREE.MeshStandardMaterial({ color: 0x2a241d, roughness: 0.65, metalness: 0.1 });
+
+      for (let r = 0; r < ROWS; r++) {
+        for (let c = 0; c < COLS; c++) {
+          const t = mapGrid[r][c];
+          const pos = tileToWorld(c, r);
+
+          if (t === 0) {
+            const wall = new THREE.Mesh(wallGeo, wallMat);
+            wall.position.set(pos.x, WALL_H / 2, pos.z);
+            worldGroup.add(wall);
+
+            // Gold Egyptian-noir baseboard & top trim
+            const trimBot = new THREE.Mesh(trimGeo, goldMat);
+            trimBot.position.set(pos.x, 0.1, pos.z);
+            worldGroup.add(trimBot);
+          } else {
+            const mat = t === 1 ? carpetMat : (t === 3 ? lobbyFloorMat : roomFloorMat);
+            const tileMesh = new THREE.Mesh(carpetGeo, mat);
+            tileMesh.rotation.x = -Math.PI / 2;
+            tileMesh.position.set(pos.x, 0.01, pos.z);
+            worldGroup.add(tileMesh);
+          }
+        }
+      }
+
+      // Lobby Reception Desk & Golden Bell
+      const deskMat = new THREE.MeshStandardMaterial({ color: 0x3b2314, roughness: 0.6 });
+      const desk = new THREE.Mesh(new THREE.BoxGeometry(TILE * 2.2, 1.15, 1.1), deskMat);
+      desk.position.set(bellWorldPos.x, 0.58, bellWorldPos.z + 0.6);
+      worldGroup.add(desk);
+
+      const deskTrim = new THREE.Mesh(new THREE.BoxGeometry(TILE * 2.24, 0.1, 1.14), goldMat);
+      deskTrim.position.set(bellWorldPos.x, 1.16, bellWorldPos.z + 0.6);
+      worldGroup.add(deskTrim);
+
+      // Glowing Golden Bell
+      const bellMat = new THREE.MeshStandardMaterial({ color: 0xfacc15, emissive: 0xaa7700, emissiveIntensity: 0.7, metalness: 0.85, roughness: 0.2 });
+      const bellMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.34, 0.28, 16), bellMat);
+      bellMesh.position.set(bellWorldPos.x, 1.35, bellWorldPos.z + 0.4);
+      worldGroup.add(bellMesh);
+
+      // Warm Flickering Lobby Sconce Light
+      const lobbyLight = new THREE.PointLight(0xffb347, 1.4, 14);
+      lobbyLight.position.set(bellWorldPos.x, 2.6, bellWorldPos.z - 0.5);
+      worldGroup.add(lobbyLight);
+      lobbyLights.push(lobbyLight);
+
+      // Build 3D Hiding Closets
+      const woodMat = new THREE.MeshStandardMaterial({ color: 0x4a2c18, roughness: 0.75 });
+      closets.forEach(cl => {
+        const g = new THREE.Group();
+        const body = new THREE.Mesh(new THREE.BoxGeometry(1.5, 2.5, 1.1), woodMat);
+        body.position.y = 1.25;
+        g.add(body);
+        const frame = new THREE.Mesh(new THREE.BoxGeometry(1.56, 0.14, 1.16), goldMat);
+        frame.position.y = 2.52;
+        g.add(frame);
+        const handle = new THREE.Mesh(new THREE.SphereGeometry(0.08, 8, 8), goldMat);
+        handle.position.set(0.25, 1.2, 0.58);
+        g.add(handle);
+        g.position.set(cl.x, 0, cl.z);
+        worldGroup.add(g);
+      });
+
+      // Build 3D Detective Player Character
+      buildPlayer3D();
+
+      // Build 3D Killer Character
+      buildKiller3D();
+    }
+
+    function buildPlayer3D() {
+      playerGroup = new THREE.Group();
+
+      const coatMat = new THREE.MeshStandardMaterial({ color: 0x8b6b4a, roughness: 0.75 });
+      const darkMat = new THREE.MeshStandardMaterial({ color: 0x1f1b18, roughness: 0.8 });
+      const skinMat = new THREE.MeshStandardMaterial({ color: 0xe6be98, roughness: 0.6 });
+      const hatBandMat = new THREE.MeshStandardMaterial({ color: 0xd4af37, roughness: 0.4, metalness: 0.6 });
+
+      // Legs (pivoted at hip)
+      const legGeo = new THREE.BoxGeometry(0.26, 0.72, 0.28);
+      const leftLeg = new THREE.Mesh(legGeo, darkMat);
+      leftLeg.position.set(-0.18, 0.36, 0);
+      const rightLeg = new THREE.Mesh(legGeo, darkMat);
+      rightLeg.position.set(0.18, 0.36, 0);
+
+      // Trench Coat Torso
+      const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.44, 1.0, 10), coatMat);
+      torso.position.y = 1.05;
+
+      // Arms
+      const armGeo = new THREE.BoxGeometry(0.2, 0.68, 0.22);
+      const leftArm = new THREE.Mesh(armGeo, coatMat);
+      leftArm.position.set(-0.42, 1.15, 0);
+
+      const rightArmPivot = new THREE.Group();
+      rightArmPivot.position.set(0.42, 1.38, 0);
+      const rightArm = new THREE.Mesh(armGeo, coatMat);
+      rightArm.position.set(0, -0.22, 0.16);
+      rightArm.rotation.x = -Math.PI / 3;
+      rightArmPivot.add(rightArm);
+
+      // 3D Flashlight in Right Hand
+      const flashBody = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.06, 0.05, 0.34, 8),
+        new THREE.MeshStandardMaterial({ color: 0x64748b, metalness: 0.8, roughness: 0.25 })
+      );
+      flashBody.rotation.x = Math.PI / 2;
+      flashBody.position.set(0, -0.35, 0.42);
+      rightArmPivot.add(flashBody);
+
+      // Head + Detective Fedora Hat
+      const head = new THREE.Mesh(new THREE.SphereGeometry(0.27, 14, 14), skinMat);
+      head.position.y = 1.76;
+
+      const hatBrim = new THREE.Mesh(new THREE.CylinderGeometry(0.46, 0.46, 0.05, 16), darkMat);
+      hatBrim.position.y = 1.94;
+      const hatTop = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.3, 0.24, 14), darkMat);
+      hatTop.position.y = 2.08;
+      const hatBand = new THREE.Mesh(new THREE.CylinderGeometry(0.305, 0.305, 0.06, 14), hatBandMat);
+      hatBand.position.y = 1.98;
+
+      playerGroup.add(leftLeg, rightLeg, torso, leftArm, rightArmPivot, head, hatBrim, hatTop, hatBand);
+
+      // Subtle Personal Fill Light so player 3D character is ALWAYS clearly visible
+      const personalLight = new THREE.PointLight(0xffe0b2, 1.1, 6.5);
+      personalLight.position.set(0, 2.3, 0);
+      playerGroup.add(personalLight);
+
+      // 3D Flashlight SpotLight
+      playerFlashlight = new THREE.SpotLight(0xfff4d6, 3.6, 22, Math.PI / 5.2, 0.52, 1.15);
+      playerFlashlight.position.set(0.42, 1.25, 0.45);
+      playerFlashTarget = new THREE.Object3D();
+      playerFlashTarget.position.set(0.42, 0.9, 10);
+      playerGroup.add(playerFlashlight);
+      playerGroup.add(playerFlashTarget);
+      playerFlashlight.target = playerFlashTarget;
+
+      // Subtle Volumetric Flashlight Cone Mesh
+      const coneGeo = new THREE.ConeGeometry(2.6, 9.5, 18, 1, true);
+      coneGeo.translate(0, -4.75, 0);
+      coneGeo.rotateX(-Math.PI / 2);
+      const coneMat = new THREE.MeshBasicMaterial({
+        color: 0xffe8a3,
+        transparent: true,
+        opacity: 0.085,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false,
+        side: THREE.DoubleSide
+      });
+      playerBeamMesh = new THREE.Mesh(coneGeo, coneMat);
+      playerBeamMesh.position.set(0.42, 1.22, 0.55);
+      playerGroup.add(playerBeamMesh);
+
+      playerLimbs = { leftLeg, rightLeg, leftArm };
+      worldGroup.add(playerGroup);
+    }
+
+    function buildKiller3D() {
+      killerGroup = new THREE.Group();
+
+      const cloakMat = new THREE.MeshStandardMaterial({ color: 0x09080c, roughness: 0.9 });
+      const eyeMat = new THREE.MeshBasicMaterial({ color: 0xff1e1e });
+      const bladeMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, metalness: 0.95, roughness: 0.15 });
+
+      // Tall ominous cloak body
+      const body = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.56, 1.95, 12), cloakMat);
+      body.position.y = 0.98;
+
+      const hood = new THREE.Mesh(new THREE.SphereGeometry(0.32, 12, 12), cloakMat);
+      hood.position.y = 2.08;
+
+      // Glowing Crimson Eyes
+      const eyeL = new THREE.Mesh(new THREE.SphereGeometry(0.055, 8, 8), eyeMat);
+      eyeL.position.set(-0.1, 2.1, 0.28);
+      const eyeR = new THREE.Mesh(new THREE.SphereGeometry(0.055, 8, 8), eyeMat);
+      eyeR.position.set(0.1, 2.1, 0.28);
+
+      // Right arm holding glinting blade
+      const armPivot = new THREE.Group();
+      armPivot.position.set(0.45, 1.5, 0);
+      const blade = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.12, 0.78), bladeMat);
+      blade.position.set(0, -0.1, 0.45);
+      armPivot.add(blade);
+
+      // Subtle red ground aura light
+      killerAuraLight = new THREE.PointLight(0xdc2626, 1.4, 7.5);
+      killerAuraLight.position.set(0, 1.2, 0);
+
+      killerGroup.add(body, hood, eyeL, eyeR, armPivot, killerAuraLight);
+      killerLimbs = { armPivot };
+      worldGroup.add(killerGroup);
+    }
+
+    function spawnClue3DMesh(clue) {
+      const g = new THREE.Group();
+      const gem = new THREE.Mesh(
+        new THREE.OctahedronGeometry(0.32, 0),
+        new THREE.MeshStandardMaterial({ color: 0xfacc15, emissive: 0xd97706, emissiveIntensity: 0.9, metalness: 0.7, roughness: 0.2 })
+      );
+      gem.position.y = 1.05;
+      g.add(gem);
+
+      // Soft vertical golden beam
+      const beam = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.06, 0.22, 2.4, 10, 1, true),
+        new THREE.MeshBasicMaterial({ color: 0xfde047, transparent: true, opacity: 0.2, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide })
+      );
+      beam.position.y = 1.2;
+      g.add(beam);
+
+      const light = new THREE.PointLight(0xfbbf24, 1.1, 5.5);
+      light.position.y = 1.1;
+      g.add(light);
+
+      g.position.set(clue.x, 0, clue.z);
+      worldGroup.add(g);
+      return g;
+    }
+
+    function spawnFloorPulseRing(x, z, colorHex, maxScale) {
+      const geo = new THREE.RingGeometry(0.35, 0.5, 24);
+      geo.rotateX(-Math.PI / 2);
+      const mat = new THREE.MeshBasicMaterial({ color: colorHex, transparent: true, opacity: 0.75, depthWrite: false });
+      const mesh = new THREE.Mesh(geo, mat);
+      mesh.position.set(x, 0.05, z);
+      worldGroup.add(mesh);
+      pulseRings.push({ mesh, scale: 1, maxScale, alpha: 0.75 });
+    }
+
+    /* =========================================================================
+       5. GAME STATE & STARTUP
+       ========================================================================= */
+    let difficulty = 'normal';
+    let running = false;
+    let paused = false;
+    let state = null;
+    let lastTime = 0;
+
+    let keys = {};
+    let mouseNDC = new THREE.Vector2();
+    let usingMouseAim = false;
+    const raycaster = new THREE.Raycaster();
+    const floorPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
+    const rayHitPoint = new THREE.Vector3();
+
+    // Multi-touch joystick state
+    let joy = { active: false, touchId: null, dx: 0, dy: 0, sprint: false };
+    let minimapVisible = true;
+    let touchControlsVisible = false;
+
+    function setDifficulty(d) {
+      difficulty = d;
+      document.getElementById('diff-normal').className = d === 'normal'
+        ? 'px-4 py-2 rounded-xl text-xs font-bold bg-amber-500 text-black border border-amber-300 transition'
+        : 'px-4 py-2 rounded-xl text-xs font-bold bg-stone-900 text-stone-300 border border-stone-700 hover:border-amber-400 transition';
+      document.getElementById('diff-hard').className = d === 'hard'
+        ? 'px-4 py-2 rounded-xl text-xs font-bold bg-red-700 text-white border border-red-400 transition'
+        : 'px-4 py-2 rounded-xl text-xs font-bold bg-stone-900 text-stone-300 border border-stone-700 hover:border-red-500 transition';
+    }
+
+    function startGame() {
+      AudioSys.startBGM();
+      buildMapGrid();
+      build3DWorld();
+
+      const killerSuspect = SUSPECTS[Math.floor(Math.random() * SUSPECTS.length)];
+      const clueRooms = ROOM_DEFS.filter(r => r.id !== 'lobby').sort(() => Math.random() - 0.5).slice(0, 5);
+
+      const clues = TRAIT_META.map((tm, i) => {
+        const rm = clueRooms[i];
+        const cx = Math.floor((rm.x1 + rm.x2) / 2);
+        const cz = Math.floor((rm.y1 + rm.y2) / 2);
+        const wp = tileToWorld(cx, cz);
+        const val = killerSuspect.traits[tm.key];
+        const cl = {
+          id: i, roomName: rm.name, traitKey: tm.key, traitValue: val,
+          label: tm.label, desc: tm.desc(val),
+          x: wp.x, z: wp.z, collected: false, mesh: null
+        };
+        cl.mesh = spawnClue3DMesh(cl);
+        return cl;
+      });
+
+      const startP = tileToWorld(11, 14);
+      const startK = tileToWorld(9, 2);
+
+      state = {
+        startTime: performance.now(),
+        killerSuspect,
+        clues,
+        collectedCount: 0,
+        frenzy: false,
+        player: {
+          x: startP.x, z: startP.z, r: 0.62,
+          yaw: Math.PI, // Facing North (-Z)
+          stamina: 100,
+          battery: 100,
+          flashlightOn: true,
+          hiding: false,
+          sawEnterCloset: false,
+          walkCycle: 0,
+          stepTimer: 0
+        },
+        killer: {
+          x: startK.x, z: startK.z, r: 0.65,
+          yaw: 0,
+          aiState: 'PATROL', // PATROL | INVESTIGATE | CHASE
+          path: [],
+          pathTimer: 0,
+          targetPos: null,
+          loseSightTimer: 0,
+          stepTimer: 0,
+          walkCycle: 0
+        },
+        nearestInteract: null
+      };
+
+      playerGroup.position.set(state.player.x, 0, state.player.z);
+      killerGroup.position.set(state.killer.x, 0, state.killer.z);
+
+      document.getElementById('title-screen').classList.add('hidden');
+      document.getElementById('end-modal').classList.add('hidden');
+      document.getElementById('accuse-modal').classList.add('hidden');
+      document.getElementById('hud-layer').classList.remove('hidden');
+      document.getElementById('closet-overlay').style.opacity = '0';
+
+      // Auto-show touch controls on touch devices
+      const isTouch = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0);
+      touchControlsVisible = isTouch;
+      document.getElementById('mobile-controls').classList.toggle('hidden', !touchControlsVisible);
+
+      running = true;
+      paused = false;
+      updateNotebookUI();
+      showToast('ไฟดับแล้ว! ค้นหาเบาะแส 5 ชิ้น และระวังเงาในความมืด', 'amber');
+    }
+
+    function restartToTitle() {
+      running = false;
+      paused = false;
+      AudioSys.setChase(false);
+      document.getElementById('end-modal').classList.add('hidden');
+      document.getElementById('hud-layer').classList.add('hidden');
+      document.getElementById('title-screen').classList.remove('hidden');
+      document.getElementById('danger-vignette').style.opacity = '0';
+      document.getElementById('closet-overlay').style.opacity = '0';
+    }
+
+    /* =========================================================================
+       6. PHYSICS (CIRCLE-VS-TILE SLIDING), LOS & BFS PATHFINDING
+       ========================================================================= */
+    function moveWithCollision(ent, dx, dz) {
+      ent.x += dx;
+      resolveWalls(ent);
+      ent.z += dz;
+      resolveWalls(ent);
+    }
+
+    function resolveWalls(ent) {
+      const centerT = worldToTile(ent.x, ent.z);
+      for (let r = centerT.r - 1; r <= centerT.r + 1; r++) {
+        for (let c = centerT.c - 1; c <= centerT.c + 1; c++) {
+          if (!isWall(c, r)) continue;
+          const wPos = tileToWorld(c, r);
+          const half = TILE / 2;
+          const minX = wPos.x - half, maxX = wPos.x + half;
+          const minZ = wPos.z - half, maxZ = wPos.z + half;
+          const closestX = Math.max(minX, Math.min(ent.x, maxX));
+          const closestZ = Math.max(minZ, Math.min(ent.z, maxZ));
+          const distX = ent.x - closestX;
+          const distZ = ent.z - closestZ;
+          const distSq = distX * distX + distZ * distZ;
+          if (distSq < ent.r * ent.r) {
+            const dist = Math.sqrt(distSq) || 0.001;
+            const overlap = ent.r - dist;
+            ent.x += (distX / dist) * overlap;
+            ent.z += (distZ / dist) * overlap;
+          }
+        }
+      }
+    }
+
+    function hasLineOfSight(x1, z1, x2, z2) {
+      const dist = Math.hypot(x2 - x1, z2 - z1);
+      const steps = Math.ceil(dist / 0.6);
+      for (let i = 1; i < steps; i++) {
+        const t = i / steps;
+        const tile = worldToTile(x1 + (x2 - x1) * t, z1 + (z2 - z1) * t);
+        if (isWall(tile.c, tile.r)) return false;
+      }
+      return true;
+    }
+
+    function findPathBFS(sc, sr, gc, gr) {
+      if (isWall(gc, gr)) return [];
+      const queue = [[sc, sr]];
+      const visited = new Set([`${sc},${sr}`]);
+      const parent = {};
+      const dirs = [[1,0],[-1,0],[0,1],[0,-1]];
+
+      while (queue.length > 0) {
+        const [c, r] = queue.shift();
+        if (c === gc && r === gr) {
+          const path = [];
+          let cur = `${c},${r}`;
+          while (cur && cur !== `${sc},${sr}`) {
+            const [pc, pr] = cur.split(',').map(Number);
+            path.push(tileToWorld(pc, pr));
+            cur = parent[cur];
+          }
+          return path.reverse();
+        }
+        for (const [dc, dr] of dirs) {
+          const nc = c + dc, nr = r + dr;
+          const key = `${nc},${nr}`;
+          if (!visited.has(key) && !isWall(nc, nr)) {
+            visited.add(key);
+            parent[key] = `${c},${r}`;
+            queue.push([nc, nr]);
+          }
+        }
+      }
+      return [];
+    }
+
+    function pickRandomFloorTile() {
+      for (let i = 0; i < 40; i++) {
+        const c = 1 + Math.floor(Math.random() * (COLS - 2));
+        const r = 1 + Math.floor(Math.random() * (ROWS - 2));
+        if (!isWall(c, r)) return { c, r };
+      }
+      return { c: 9, r: 5 };
+    }
+
+    function lerpAngle(a, b, t) {
+      let diff = ((b - a + Math.PI) % (Math.PI * 2)) - Math.PI;
+      if (diff < -Math.PI) diff += Math.PI * 2;
+      return a + diff * t;
+    }
+
+    /* =========================================================================
+       7. MAIN UPDATE LOOP (60 FPS)
+       ========================================================================= */
+    function update(dt) {
+      if (!running || paused || !state) return;
+
+      const p = state.player;
+      const k = state.killer;
+      const now = performance.now() * 0.001;
+
+      // Flicker lobby sconces
+      lobbyLights.forEach(l => {
+        l.intensity = 1.25 + Math.sin(now * 9) * 0.15 + (Math.random() - 0.5) * 0.12;
+      });
+
+      // --- Player Movement ---
+      let ix = 0, iz = 0;
+      if (!p.hiding) {
+        if (keys['KeyW'] || keys['ArrowUp']) iz -= 1;
+        if (keys['KeyS'] || keys['ArrowDown']) iz += 1;
+        if (keys['KeyA'] || keys['ArrowLeft']) ix -= 1;
+        if (keys['KeyD'] || keys['ArrowRight']) ix += 1;
+        if (joy.active) {
+          ix = joy.dx;
+          iz = joy.dy;
+          usingMouseAim = false;
+        }
+
+        const mag = Math.hypot(ix, iz);
+        if (mag > 0.05) {
+          ix /= Math.max(1, mag);
+          iz /= Math.max(1, mag);
+        }
+
+        const wantsSprint = (keys['ShiftLeft'] || keys['ShiftRight'] || joy.sprint) && mag > 0.1 && p.stamina > 5;
+        const speed = wantsSprint ? 7.6 : 4.7;
+
+        if (wantsSprint) {
+          p.stamina = Math.max(0, p.stamina - 32 * dt);
+          p.stepTimer -= dt;
+          if (p.stepTimer <= 0) {
+            p.stepTimer = 0.28;
+            spawnFloorPulseRing(p.x, p.z, 0xfbbf24, 7.5);
+            if (Math.hypot(k.x - p.x, k.z - p.z) < 18 && k.aiState !== 'CHASE') {
+              k.aiState = 'INVESTIGATE';
+              k.targetPos = { x: p.x, z: p.z };
+              k.pathTimer = 0;
+            }
+          }
+        } else {
+          p.stamina = Math.min(100, p.stamina + 20 * dt);
+        }
+
+        moveWithCollision(p, ix * speed * dt, iz * speed * dt);
+
+        // Player Facing Rotation
+        if (usingMouseAim) {
+          raycaster.setFromCamera(mouseNDC, camera);
+          if (raycaster.ray.intersectPlane(floorPlane, rayHitPoint)) {
+            const targetYaw = Math.atan2(rayHitPoint.x - p.x, rayHitPoint.z - p.z);
+            p.yaw = lerpAngle(p.yaw, targetYaw, Math.min(1, 14 * dt));
+          }
+        } else if (mag > 0.1) {
+          const targetYaw = Math.atan2(ix, iz);
+          p.yaw = lerpAngle(p.yaw, targetYaw, Math.min(1, 12 * dt));
+        }
+
+        // Limb Walking Animation
+        if (mag > 0.1) {
+          p.walkCycle += dt * (wantsSprint ? 15 : 9.5);
+          const swing = Math.sin(p.walkCycle) * 0.55;
+          playerLimbs.leftLeg.rotation.x = swing;
+          playerLimbs.rightLeg.rotation.x = -swing;
+          playerLimbs.leftArm.rotation.x = -swing * 0.7;
+        } else {
+          playerLimbs.leftLeg.rotation.x *= 0.8;
+          playerLimbs.rightLeg.rotation.x *= 0.8;
+          playerLimbs.leftArm.rotation.x *= 0.8;
+        }
+      } else {
+        p.stamina = Math.min(100, p.stamina + 25 * dt);
+      }
+
+      // Battery Drain / Recharge
+      if (p.flashlightOn && !p.hiding) {
+        p.battery = Math.max(0, p.battery - (difficulty === 'hard' ? 3.0 : 2.0) * dt);
+        if (p.battery <= 0) {
+          p.flashlightOn = false;
+          AudioSys.flashlight();
+          showToast('แบตเตอรี่ไฟฉายหมด! พักชาร์จสักครู่', 'red');
+        }
+      } else {
+        p.battery = Math.min(100, p.battery + 6.5 * dt);
+      }
+
+      // Update Player 3D Transform & Flashlight
+      playerGroup.visible = !p.hiding;
+      playerGroup.position.set(p.x, 0, p.z);
+      playerGroup.rotation.y = p.yaw;
+      const beamActive = p.flashlightOn && !p.hiding;
+      playerFlashlight.visible = beamActive;
+      playerBeamMesh.visible = beamActive;
+
+      // Rotate floating 3D clues
+      state.clues.forEach(cl => {
+        if (!cl.collected && cl.mesh) {
+          cl.mesh.rotation.y += 1.6 * dt;
+          cl.mesh.position.y = Math.sin(now * 2.8 + cl.id) * 0.15;
+        }
+      });
+
+      // --- Check Interactions ---
+      state.nearestInteract = null;
+      if (p.hiding) {
+        state.nearestInteract = { type: 'unhide', icon: '🚪', shortLabel: 'ออกจากตู้', label: '[E] ออกจากตู้ซ่อนตัว' };
+      } else {
+        for (const cl of state.clues) {
+          if (!cl.collected && Math.hypot(cl.x - p.x, cl.z - p.z) < 2.2) {
+            state.nearestInteract = { type: 'clue', obj: cl, icon: '🔍', shortLabel: 'เก็บเบาะแส', label: `[E] เก็บเบาะแส: ${cl.label}` };
+            break;
+          }
+        }
+        if (!state.nearestInteract && Math.hypot(bellWorldPos.x - p.x, bellWorldPos.z - p.z) < 2.8) {
+          state.nearestInteract = {
+            type: 'bell', icon: '🔔',
+            shortLabel: state.collectedCount >= 5 ? 'สั่นกริ่ง!' : 'กริ่งล็อบบี้',
+            label: state.collectedCount >= 5 ? '[E] 🔔 สั่นกริ่งทองคำ ชี้ตัวฆาตกร!' : '🔔 กริ่งล็อบบี้ (ต้องเก็บเบาะแสครบ 5 ชิ้นก่อน)'
+          };
+        }
+        if (!state.nearestInteract) {
+          for (const cl of closets) {
+            if (Math.hypot(cl.x - p.x, cl.z - p.z) < 2.1) {
+              state.nearestInteract = { type: 'hide', obj: cl, icon: '🚪', shortLabel: 'ซ่อนในตู้', label: '[E] ซ่อนตัวในตู้เสื้อผ้า' };
+              break;
+            }
+          }
+        }
+      }
+
+      // Update Desktop & Mobile Action Prompts
+      const promptEl = document.getElementById('interact-prompt');
+      const mobBtn = document.getElementById('mob-btn-interact');
+      const mobIcon = document.getElementById('mob-interact-icon');
+      const mobLabel = document.getElementById('mob-interact-label');
+
+      if (state.nearestInteract) {
+        promptEl.textContent = state.nearestInteract.label;
+        if (!touchControlsVisible) promptEl.classList.remove('hidden');
+        else promptEl.classList.add('hidden');
+        mobBtn.classList.add('action-btn-glow');
+        mobIcon.textContent = state.nearestInteract.icon;
+        mobLabel.textContent = state.nearestInteract.shortLabel;
+      } else {
+        promptEl.classList.add('hidden');
+        mobBtn.classList.remove('action-btn-glow');
+        mobIcon.textContent = '✋';
+        mobLabel.textContent = 'สำรวจ';
+      }
+
+      // --- Killer AI ---
+      updateKillerAI(dt);
+
+      // --- Pulse Rings Animation ---
+      for (let i = pulseRings.length - 1; i >= 0; i--) {
+        const pr = pulseRings[i];
+        pr.scale += 6.5 * dt;
+        pr.alpha -= 0.85 * dt;
+        pr.mesh.scale.set(pr.scale, pr.scale, 1);
+        pr.mesh.material.opacity = Math.max(0, pr.alpha);
+        if (pr.alpha <= 0 || pr.scale >= pr.maxScale) {
+          worldGroup.remove(pr.mesh);
+          pr.mesh.geometry.dispose();
+          pr.mesh.material.dispose();
+          pulseRings.splice(i, 1);
+        }
+      }
+
+      // --- Smooth Elevated Third-Person Follow Camera (~55 deg) ---
+      const isPortrait = window.innerWidth < window.innerHeight;
+      const camHeight = isPortrait ? 13.5 : 11.2;
+      const camBack = isPortrait ? 8.8 : 7.6;
+      const targetCamX = p.x + Math.sin(p.yaw) * 1.1;
+      const targetCamZ = p.z + camBack + Math.cos(p.yaw) * 0.7;
+
+      camera.position.x += (targetCamX - camera.position.x) * Math.min(1, 6.5 * dt);
+      camera.position.y += (camHeight - camera.position.y) * Math.min(1, 6.5 * dt);
+      camera.position.z += (targetCamZ - camera.position.z) * Math.min(1, 6.5 * dt);
+      camera.lookAt(p.x, 0.9, p.z - 0.3);
+
+      // --- Heartbeat & Danger Vignette ---
+      const distToKiller = Math.hypot(k.x - p.x, k.z - p.z);
+      const danger = Math.max(0, 1 - distToKiller / 18);
+      document.getElementById('danger-vignette').style.opacity = (danger * 0.85).toFixed(2);
+
+      if (danger > 0.1) {
+        AudioSys.heartbeatTimer -= dt;
+        const beatInterval = Math.max(0.3, 1.05 - danger * 0.72);
+        if (AudioSys.heartbeatTimer <= 0) {
+          AudioSys.heartbeat(danger);
+          AudioSys.heartbeatTimer = beatInterval;
+        }
+      }
+
+      updateHUD();
+      if (minimapVisible) renderMinimap();
+    }
+
+    function updateKillerAI(dt) {
+      const p = state.player;
+      const k = state.killer;
+      const dist = Math.hypot(p.x - k.x, p.z - k.z);
+
+      const baseVision = difficulty === 'hard' ? 11.5 : 9.2;
+      const visionRange = (p.hiding && !p.sawEnterCloset) ? 0 : (p.flashlightOn ? baseVision + 4.5 : baseVision - 2.0);
+      const canSee = (!p.hiding || p.sawEnterCloset) && dist < visionRange && hasLineOfSight(k.x, k.z, p.x, p.z);
+
+      if (canSee) {
+        if (k.aiState !== 'CHASE') {
+          k.aiState = 'CHASE';
+          AudioSys.chaseSting();
+          AudioSys.setChase(true);
+          showToast('⚠️ ฆาตกรเห็นตัวคุณแล้ว! รีบวิ่งหนี!', 'red');
+        }
+        k.targetPos = { x: p.x, z: p.z };
+        k.loseSightTimer = 3.2;
+      } else if (k.aiState === 'CHASE') {
+        k.loseSightTimer -= dt;
+        if (k.loseSightTimer <= 0) {
+          k.aiState = 'INVESTIGATE';
+          AudioSys.setChase(false);
+        }
+      }
+
+      // Close flashlight draws attention
+      if (!p.hiding && p.flashlightOn && dist < 8.5 && k.aiState === 'PATROL') {
+        k.aiState = 'INVESTIGATE';
+        k.targetPos = { x: p.x, z: p.z };
+        k.pathTimer = 0;
+      }
+
+      const hardBonus = difficulty === 'hard' ? 0.85 : 0;
+      const frenzyBonus = state.frenzy ? 1.1 : 0;
+      let speed = 3.4 + hardBonus + frenzyBonus;
+      if (k.aiState === 'INVESTIGATE') speed = 4.4 + hardBonus + frenzyBonus;
+      if (k.aiState === 'CHASE') speed = 5.6 + hardBonus + frenzyBonus;
+
+      // Pathfinding
+      k.pathTimer -= dt;
+      if (k.pathTimer <= 0 || k.path.length === 0) {
+        k.pathTimer = k.aiState === 'CHASE' ? 0.25 : 0.7;
+        const st = worldToTile(k.x, k.z);
+        let gt;
+        if (k.aiState === 'CHASE' || (k.aiState === 'INVESTIGATE' && k.targetPos)) {
+          gt = worldToTile(k.targetPos.x, k.targetPos.z);
+        } else if (state.frenzy && Math.random() < 0.5) {
+          gt = worldToTile(p.x, p.z);
+        } else {
+          gt = pickRandomFloorTile();
+        }
+        k.path = findPathBFS(st.c, st.r, gt.c, gt.r);
+      }
+
+      if (k.path.length > 0) {
+        const next = k.path[0];
+        const dx = next.x - k.x;
+        const dz = next.z - k.z;
+        const d = Math.hypot(dx, dz);
+        if (d < 0.45) {
+          k.path.shift();
+          if (k.path.length === 0 && k.aiState === 'INVESTIGATE') {
+            k.aiState = 'PATROL';
+            k.targetPos = null;
+          }
+        } else {
+          const targetYaw = Math.atan2(dx, dz);
+          k.yaw = lerpAngle(k.yaw, targetYaw, Math.min(1, 10 * dt));
+          moveWithCollision(k, (dx / d) * speed * dt, (dz / d) * speed * dt);
+        }
+      }
+
+      // Animate Killer 3D Model
+      k.walkCycle += dt * (k.aiState === 'CHASE' ? 12 : 6);
+      killerGroup.position.set(k.x, Math.abs(Math.sin(k.walkCycle)) * 0.12, k.z);
+      killerGroup.rotation.y = k.yaw;
+      killerLimbs.armPivot.rotation.x = Math.sin(k.walkCycle) * 0.35;
+
+      // Red floor pulse rings for killer footsteps
+      k.stepTimer -= dt;
+      if (k.stepTimer <= 0) {
+        k.stepTimer = k.aiState === 'CHASE' ? 0.26 : 0.6;
+        if (dist < 22) {
+          spawnFloorPulseRing(k.x, k.z, 0xdc2626, k.aiState === 'CHASE' ? 6.0 : 4.2);
+        }
+      }
+
+      // Catch Player
+      if ((!p.hiding || p.sawEnterCloset) && dist < p.r + k.r) {
+        AudioSys.caught();
+        AudioSys.setChase(false);
+        endGame(false, 'คุณถูกฆาตกรเงาจับตัวได้ในความมืด...');
+      }
+    }
+
+    /* =========================================================================
+       8. INTERACTIONS (CLUES, CLOSETS, LOBBY BELL)
+       ========================================================================= */
+    function performInteract() {
+      if (!running || paused || !state || !state.nearestInteract) return;
+      const p = state.player;
+      const k = state.killer;
+      const act = state.nearestInteract;
+
+      if (act.type === 'clue') {
+        act.obj.collected = true;
+        if (act.obj.mesh) {
+          worldGroup.remove(act.obj.mesh);
+          act.obj.mesh = null;
+        }
+        state.collectedCount++;
+        AudioSys.clue();
+        updateNotebookUI();
+        showToast(`🔍 พบเบาะแส (${state.collectedCount}/5): ${act.obj.label} — ${act.obj.traitValue}`, 'amber');
+
+        if (state.collectedCount >= 5) {
+          state.frenzy = true;
+          AudioSys.chaseSting();
+          showToast('🚨 ครบ 5 เบาะแสแล้ว! ฆาตกรเข้าสู่โหมดคลั่ง รีบวิ่งไปสั่นกริ่งที่ล็อบบี้!', 'red');
+        }
+      } else if (act.type === 'hide') {
+        p.hiding = true;
+        p.flashlightOn = false;
+        // Safe unless killer saw player enter during active chase
+        p.sawEnterCloset = (k.aiState === 'CHASE' && Math.hypot(k.x - p.x, k.z - p.z) < 11 && hasLineOfSight(k.x, k.z, p.x, p.z));
+        document.getElementById('closet-overlay').style.opacity = '1';
+        AudioSys.closet();
+        showToast(p.sawEnterCloset ? '⚠️ ฆาตกรเห็นคุณเข้าตู้!' : 'ซ่อนตัวในตู้เสื้อผ้าแล้ว', p.sawEnterCloset ? 'red' : 'info');
+      } else if (act.type === 'unhide') {
+        p.hiding = false;
+        p.sawEnterCloset = false;
+        document.getElementById('closet-overlay').style.opacity = '0';
+        AudioSys.closet();
+      } else if (act.type === 'bell') {
+        if (state.collectedCount < 5) {
+          showToast(`ยังเก็บเบาะแสไม่ครบ! (${state.collectedCount}/5)`, 'red');
+        } else {
+          AudioSys.bell();
+          openAccusationModal();
+        }
+      }
+    }
+
+    function toggleFlashlight() {
+      if (!running || paused || !state || state.player.hiding) return;
+      if (!state.player.flashlightOn && state.player.battery <= 2) {
+        showToast('แบตเตอรี่หมด! รอชาร์จสักครู่', 'red');
+        return;
+      }
+      state.player.flashlightOn = !state.player.flashlightOn;
+      AudioSys.flashlight();
+    }
+
+    /* =========================================================================
+       9. HUD, 2D MINI-MAP, NOTEBOOK & ACCUSATION
+       ========================================================================= */
+    function updateHUD() {
+      const p = state.player;
+      const k = state.killer;
+      document.getElementById('hud-clues').textContent = `${state.collectedCount} / 5`;
+      document.getElementById('hud-stamina-txt').textContent = `${Math.round(p.stamina)}%`;
+      document.getElementById('hud-stamina-bar').style.width = `${p.stamina}%`;
+      document.getElementById('hud-battery-txt').textContent = `${Math.round(p.battery)}%`;
+      document.getElementById('hud-battery-bar').style.width = `${p.battery}%`;
+
+      const stEl = document.getElementById('hud-status');
+      if (k.aiState === 'CHASE') {
+        stEl.textContent = '🚨 ถูกไล่ล่า! รีบหนี!';
+        stEl.className = 'text-center text-[10px] sm:text-[11px] font-bold py-0.5 rounded bg-red-900/90 border border-red-400 text-white animate-pulse';
+      } else if (p.hiding) {
+        stEl.textContent = '🚪 ซ่อนตัวในตู้';
+        stEl.className = 'text-center text-[10px] sm:text-[11px] font-bold py-0.5 rounded bg-teal-950/90 border border-teal-500 text-teal-200';
+      } else {
+        stEl.textContent = p.flashlightOn ? '🔦 ไฟฉาย: เปิด' : '🌑 ไฟฉาย: ปิด';
+        stEl.className = 'text-center text-[10px] sm:text-[11px] font-bold py-0.5 rounded bg-stone-900/90 border border-stone-700 text-stone-300';
+      }
+
+      const objEl = document.getElementById('hud-objective');
+      objEl.textContent = state.collectedCount >= 5
+        ? '🔔 เป้าหมาย: วิ่งกลับไปสั่นกริ่งทองคำที่ล็อบบี้!'
+        : `เป้าหมาย: ค้นหาเบาะแสอีก ${5 - state.collectedCount} ชิ้น (ดูจุดสีทองบนแผนที่)`;
+    }
+
+    const miniCanvas = document.getElementById('minimap-canvas');
+    const miniCtx = miniCanvas.getContext('2d');
+
+    function renderMinimap() {
+      const sx = miniCanvas.width / COLS;
+      const sy = miniCanvas.height / ROWS;
+      miniCtx.fillStyle = '#09080c';
+      miniCtx.fillRect(0, 0, miniCanvas.width, miniCanvas.height);
+
+      for (let r = 0; r < ROWS; r++) {
+        for (let c = 0; c < COLS; c++) {
+          if (mapGrid[r][c] !== 0) {
+            miniCtx.fillStyle = mapGrid[r][c] === 3 ? '#473923' : '#2b242c';
+            miniCtx.fillRect(c * sx, r * sy, sx + 0.5, sy + 0.5);
+          }
+        }
+      }
+
+      // Closets
+      miniCtx.fillStyle = '#785134';
+      closets.forEach(cl => {
+        miniCtx.fillRect(cl.c * sx + 1, cl.r * sy + 1, sx - 2, sy - 2);
+      });
+
+      // Uncollected Clues
+      state.clues.forEach(cl => {
+        if (cl.collected) return;
+        const t = worldToTile(cl.x, cl.z);
+        miniCtx.fillStyle = '#fbbf24';
+        miniCtx.beginPath();
+        miniCtx.arc((t.c + 0.5) * sx, (t.r + 0.5) * sy, 3.2, 0, Math.PI * 2);
+        miniCtx.fill();
+      });
+
+      // Lobby Bell
+      const bt = worldToTile(bellWorldPos.x, bellWorldPos.z);
+      miniCtx.fillStyle = '#ef4444';
+      miniCtx.fillRect((bt.c + 0.5) * sx - 2.5, (bt.r + 0.5) * sy - 2.5, 5, 5);
+
+      // Player Directional Arrow
+      const pt = worldToTile(state.player.x, state.player.z);
+      const px = (pt.c + 0.5) * sx;
+      const py = (pt.r + 0.5) * sy;
+      miniCtx.save();
+      miniCtx.translate(px, py);
+      miniCtx.rotate(-state.player.yaw + Math.PI);
+      miniCtx.fillStyle = '#34d399';
+      miniCtx.beginPath();
+      miniCtx.moveTo(0, -4.5);
+      miniCtx.lineTo(3.5, 3.5);
+      miniCtx.lineTo(-3.5, 3.5);
+      miniCtx.closePath();
+      miniCtx.fill();
+      miniCtx.restore();
+    }
+
+    function toggleMinimap() {
+      minimapVisible = !minimapVisible;
+      document.getElementById('minimap-wrap').classList.toggle('hidden', !minimapVisible);
+    }
+
+    function toggleTouchControls() {
+      touchControlsVisible = !touchControlsVisible;
+      document.getElementById('mobile-controls').classList.toggle('hidden', !touchControlsVisible);
+    }
+
+    function toggleNotebook() {
+      if (!running || !state) return;
+      const modal = document.getElementById('notebook-modal');
+      const isHidden = modal.classList.contains('hidden');
+      paused = isHidden;
+      if (isHidden) {
+        updateNotebookUI();
+        modal.classList.remove('hidden');
+      } else {
+        modal.classList.add('hidden');
+      }
+    }
+
+    function updateNotebookUI() {
+      if (!state) return;
+      const collected = state.clues.filter(c => c.collected);
+      document.getElementById('nb-clue-count').textContent = collected.length;
+
+      document.getElementById('nb-clues-list').innerHTML = collected.length === 0
+        ? `<div class="col-span-2 text-stone-400 italic">ยังไม่มีเบาะแสที่พบ — ออกสำรวจห้องต่างๆ เพื่อค้นหาจุดสีทอง</div>`
+        : collected.map(c => `
+            <div class="bg-black/55 p-2.5 rounded-xl border border-amber-500/35">
+              <div class="font-bold text-amber-300">${c.label}: ${c.traitValue}</div>
+              <div class="text-stone-400 text-[11px]">${c.desc} (พบที่${c.roomName})</div>
+            </div>
+          `).join('');
+
+      document.getElementById('nb-suspects-list').innerHTML = SUSPECTS.map(s => {
+        const ruledOut = collected.some(c => s.traits[c.traitKey] !== c.traitValue);
+        return `
+          <div class="p-2.5 rounded-xl border ${ruledOut ? 'bg-stone-950/60 border-stone-800 opacity-35 line-through' : 'bg-stone-900/90 border-amber-500/45'}">
+            <div class="flex items-center justify-between mb-1">
+              <span class="font-bold text-sm text-amber-200">${s.avatar} ${s.name}</span>
+              <span class="text-[10px] px-2 py-0.5 rounded-full ${ruledOut ? 'bg-stone-800 text-stone-400' : 'bg-red-950 text-red-300 border border-red-700/50'}">
+                ${ruledOut ? 'พ้นข้อกล่าวหา' : 'ต้องสงสัย'}
+              </span>
+            </div>
+            <div class="flex flex-wrap gap-1 text-[10px] text-stone-300">
+              ${Object.values(s.traits).map(v => `<span class="px-1.5 py-0.5 rounded bg-black/50 border border-stone-700">${v}</span>`).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openAccusationModal() {
+      paused = true;
+      AudioSys.setChase(false);
+      const collected = state.clues.filter(c => c.collected);
+
+      document.getElementById('accuse-clue-summary').innerHTML =
+        `<div class="font-bold text-amber-300 mb-1">สรุปเบาะแสทั้ง 5 ชิ้น:</div>` +
+        collected.map(c => `<div>• ${c.label}: <strong>${c.traitValue}</strong></div>`).join('');
+
+      document.getElementById('accuse-suspects-grid').innerHTML = SUSPECTS.map(s => {
+        const ruledOut = collected.some(c => s.traits[c.traitKey] !== c.traitValue);
+        return `
+          <button onclick="submitAccusation('${s.id}')" class="text-left p-3 rounded-xl border transition ${ruledOut ? 'bg-stone-950/60 border-stone-800 opacity-45 line-through' : 'bg-stone-900 hover:bg-red-950/80 border-amber-400/60 hover:border-red-400'}">
+            <div class="font-bold text-base text-amber-200">${s.avatar} ${s.name}</div>
+            <div class="text-[11px] text-stone-300 mt-1 leading-relaxed">${Object.values(s.traits).join(' • ')}</div>
+          </button>
+        `;
+      }).join('');
+
+      document.getElementById('accuse-modal').classList.remove('hidden');
+    }
+
+    function submitAccusation(suspectId) {
+      document.getElementById('accuse-modal').classList.add('hidden');
+      if (suspectId === state.killerSuspect.id) {
+        AudioSys.clue();
+        endGame(true, `ถูกต้อง! คุณกระชากหน้ากากเงาและจับกุม ${state.killerSuspect.name} ได้สำเร็จ!`);
+      } else {
+        AudioSys.caught();
+        const picked = SUSPECTS.find(s => s.id === suspectId);
+        endGame(false, `ชี้ตัวผิด! ${picked.name} เป็นผู้บริสุทธิ์ ฆาตกรตัวจริงจึงอาศัยจังหวะนี้ลงมือ...`);
+      }
+    }
+
+    function endGame(won, msg) {
+      running = false;
+      paused = true;
+      const elapsedSec = Math.floor((performance.now() - state.startTime) / 1000);
+      const mins = Math.floor(elapsedSec / 60);
+      const secs = String(elapsedSec % 60).padStart(2, '0');
+      const k = state.killerSuspect;
+
+      document.getElementById('end-icon').textContent = won ? '🏆' : '💀';
+      document.getElementById('end-title').textContent = won ? 'ไขคดีสำเร็จ!' : 'จบเกม — คุณไม่รอดชีวิต';
+      document.getElementById('end-desc').textContent = msg;
+      document.getElementById('end-stats').textContent = `⏱️ เวลาที่ใช้: ${mins}:${secs} นาที | 🔍 เบาะแสที่พบ: ${state.collectedCount}/5`;
+      document.getElementById('end-truth').innerHTML = `
+        <div class="font-bold text-amber-300 mb-1">เฉลยตัวตนฆาตกรตัวจริง:</div>
+        <div>🔪 <strong>${k.avatar} ${k.name}</strong></div>
+        <div class="text-stone-400 mt-1">${Object.values(k.traits).join(' | ')}</div>
+      `;
+      document.getElementById('end-modal').classList.remove('hidden');
+    }
+
+    function showToast(msg, type = 'amber') {
+      const box = document.getElementById('toast-box');
+      const colors = {
+        amber: 'bg-stone-950/90 border-amber-400/70 text-amber-200',
+        red:   'bg-red-950/95 border-red-500 text-red-100',
+        info:  'bg-stone-900/90 border-teal-400/70 text-teal-200'
+      };
+      const el = document.createElement('div');
+      el.className = `px-4 py-2 rounded-xl border text-xs font-bold shadow-xl text-center ${colors[type]}`;
+      el.textContent = msg;
+      box.appendChild(el);
+      setTimeout(() => el.remove(), 3200);
+    }
+
+    /* =========================================================================
+       10. DESKTOP & MULTI-TOUCH MOBILE INPUT LISTENERS
+       ========================================================================= */
+    window.addEventListener('keydown', e => {
+      keys[e.code] = true;
+      if (e.code === 'Tab') { e.preventDefault(); toggleNotebook(); }
+      if (e.code === 'KeyF') toggleFlashlight();
+      if (e.code === 'KeyE' || e.code === 'Space') {
+        if (running && !paused) { e.preventDefault(); performInteract(); }
+      }
+    });
+    window.addEventListener('keyup', e => { keys[e.code] = false; });
+
+    window.addEventListener('mousemove', e => {
+      mouseNDC.x = (e.clientX / window.innerWidth) * 2 - 1;
+      mouseNDC.y = -(e.clientY / window.innerHeight) * 2 + 1;
+      usingMouseAim = true;
+    });
+    window.addEventListener('contextmenu', e => {
+      if (running) { e.preventDefault(); toggleFlashlight(); }
+    });
+
+    // Multi-touch safe Virtual Analog Joystick
+    const joyZone = document.getElementById('joystick-zone');
+    const joyKnob = document.getElementById('joystick-knob');
+
+    joyZone.addEventListener('touchstart', e => {
+      e.preventDefault();
+      if (joy.touchId === null && e.changedTouches.length > 0) {
+        const t = e.changedTouches[0];
+        joy.touchId = t.identifier;
+        joy.active = true;
+        updateJoystick(t);
+      }
+    }, { passive: false });
+
+    joyZone.addEventListener('touchmove', e => {
+      e.preventDefault();
+      for (const t of e.changedTouches) {
+        if (t.identifier === joy.touchId) {
+          updateJoystick(t);
+          break;
+        }
+      }
+    }, { passive: false });
+
+    const endJoy = e => {
+      for (const t of e.changedTouches) {
+        if (t.identifier === joy.touchId) {
+          joy.touchId = null;
+          joy.active = false;
+          joy.dx = 0;
+          joy.dy = 0;
+          joyKnob.style.transform = 'translate(-50%, -50%)';
+          break;
+        }
+      }
+    };
+    joyZone.addEventListener('touchend', endJoy);
+    joyZone.addEventListener('touchcancel', endJoy);
+
+    function updateJoystick(touch) {
+      const rect = joyZone.getBoundingClientRect();
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2;
+      let dx = touch.clientX - cx;
+      let dy = touch.clientY - cy;
+      const maxR = rect.width / 2 - 18;
+      const dist = Math.hypot(dx, dy);
+      if (dist > maxR) {
+        dx = (dx / dist) * maxR;
+        dy = (dy / dist) * maxR;
+      }
+      joy.dx = dx / maxR;
+      joy.dy = dy / maxR;
+      joyKnob.style.transform = `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px))`;
+    }
+
+    // Mobile Action Buttons (Support both touch & mouse click for testing)
+    const mobFlash = document.getElementById('mob-btn-flash');
+    const mobInteract = document.getElementById('mob-btn-interact');
+    const mobSprint = document.getElementById('mob-btn-sprint');
+
+    mobFlash.addEventListener('touchstart', e => { e.preventDefault(); toggleFlashlight(); }, { passive: false });
+    mobFlash.addEventListener('click', toggleFlashlight);
+
+    mobInteract.addEventListener('touchstart', e => { e.preventDefault(); performInteract(); }, { passive: false });
+    mobInteract.addEventListener('click', performInteract);
+
+    mobSprint.addEventListener('touchstart', e => { e.preventDefault(); joy.sprint = true; }, { passive: false });
+    mobSprint.addEventListener('touchend', () => { joy.sprint = false; });
+    mobSprint.addEventListener('touchcancel', () => { joy.sprint = false; });
+    mobSprint.addEventListener('mousedown', () => { joy.sprint = true; });
+    mobSprint.addEventListener('mouseup', () => { joy.sprint = false; });
+
+    /* =========================================================================
+       11. RENDER & ANIMATION LOOP
+       ========================================================================= */
+    function animate(ts) {
+      requestAnimationFrame(animate);
+      const dt = Math.min(0.05, (ts - lastTime) / 1000);
+      lastTime = ts;
+      update(dt);
+      if (renderer && scene && camera) {
+        renderer.render(scene, camera);
+      }
+    }
+
+    window.onload = function () {
+      initThree();
+      lastTime = performance.now();
+      requestAnimationFrame(animate);
+    };
+  </script>
+</body>
+</html>
