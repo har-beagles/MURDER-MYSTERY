@@ -1,0 +1,2557 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>THE GRAND ECLIPSE: โศกนาฏกรรมวิหารไอยคุปต์</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Cinzel, Noto Serif Thai, Sarabun -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Noto+Serif+Thai:wght@500;600;700;800&family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            egypt: {
+              obsidian: '#0b0907',
+              night: '#14100c',
+              papyrus: '#1c1610',
+              gold: '#d4af37',
+              goldBright: '#f2cc65',
+              lapis: '#1d4e89',
+              scarab: '#14b8a6',
+              crimson: '#991b1b',
+            }
+          },
+          fontFamily: {
+            cinzel: ['"Cinzel"', '"Noto Serif Thai"', 'serif'],
+            serif: ['"Noto Serif Thai"', 'serif'],
+            sans: ['"Sarabun"', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* =========================================================================
+       ANCIENT EGYPTIAN LUXURY MYSTERY THEME
+       ========================================================================= */
+    body {
+      background-color: #0b0907;
+      background-image:
+        radial-gradient(circle at 18% 12%, rgba(212, 175, 55, 0.11) 0%, transparent 42%),
+        radial-gradient(circle at 82% 85%, rgba(153, 27, 27, 0.14) 0%, transparent 48%),
+        radial-gradient(circle at 50% 50%, rgba(29, 78, 137, 0.08) 0%, transparent 60%);
+      color: #f5ebd6;
+      font-family: 'Sarabun', sans-serif;
+      overflow-x: hidden;
+    }
+
+    .font-egypt-en { font-family: 'Cinzel', 'Noto Serif Thai', serif; }
+    .font-egypt-th { font-family: 'Noto Serif Thai', serif; }
+
+    /* Faint Hieroglyphic Background Layer */
+    .hieroglyph-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+      opacity: 0.045;
+      font-size: 2.2rem;
+      line-height: 3.4rem;
+      letter-spacing: 1.8rem;
+      color: #d4af37;
+      user-select: none;
+      word-break: break-all;
+    }
+
+    /* Floating Golden Sand Dust Particles */
+    .sand-container {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+    .sand-dust {
+      position: absolute;
+      width: 3px;
+      height: 3px;
+      background: radial-gradient(circle, #f2cc65 0%, transparent 70%);
+      border-radius: 50%;
+      opacity: 0;
+      animation: floatSand linear infinite;
+    }
+    @keyframes floatSand {
+      0%   { transform: translateY(105vh) translateX(0px) scale(0.7); opacity: 0; }
+      15%  { opacity: 0.65; }
+      85%  { opacity: 0.45; }
+      100% { transform: translateY(-10vh) translateX(45px) scale(1.2); opacity: 0; }
+    }
+
+    /* Torch Flicker Glow */
+    @keyframes torchFlicker {
+      0%, 100% { filter: drop-shadow(0 0 8px rgba(242, 204, 101, 0.45)); opacity: 1; }
+      45%      { filter: drop-shadow(0 0 14px rgba(212, 175, 55, 0.7)); opacity: 0.92; }
+      70%      { filter: drop-shadow(0 0 6px rgba(153, 27, 27, 0.55)); opacity: 0.98; }
+    }
+    .torch-glow {
+      animation: torchFlicker 3.6s ease-in-out infinite;
+    }
+
+    /* Egyptian Geometric Gold Borders */
+    .egypt-panel {
+      background: linear-gradient(180deg, rgba(28, 22, 16, 0.96) 0%, rgba(20, 16, 12, 0.98) 100%);
+      border: 1px solid rgba(212, 175, 55, 0.42);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(242, 204, 101, 0.14);
+    }
+    .egypt-panel-strong {
+      background: linear-gradient(180deg, #1c1610 0%, #120e0a 100%);
+      border: 1.5px solid #d4af37;
+      box-shadow: 0 0 26px rgba(212, 175, 55, 0.2), inset 0 0 18px rgba(212, 175, 55, 0.06);
+    }
+
+    /* Cartouche Character Card */
+    .cartouche-card {
+      position: relative;
+      border-radius: 1.25rem;
+      background: linear-gradient(160deg, rgba(32, 24, 17, 0.95), rgba(18, 14, 10, 0.98));
+      border: 1.5px solid rgba(212, 175, 55, 0.35);
+      transition: all 0.22s ease;
+    }
+    .cartouche-card::before,
+    .cartouche-card::after {
+      content: '';
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 44%;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, #d4af37, transparent);
+      opacity: 0.6;
+    }
+    .cartouche-card::before { top: 4px; }
+    .cartouche-card::after  { bottom: 4px; }
+    .cartouche-card:hover {
+      border-color: rgba(242, 204, 101, 0.8);
+      transform: translateY(-2px);
+    }
+    .cartouche-card.selected {
+      border-color: #f2cc65;
+      background: linear-gradient(160deg, rgba(212, 175, 55, 0.18), rgba(20, 16, 12, 0.98));
+      box-shadow: 0 0 20px rgba(212, 175, 55, 0.25);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #0b0907; }
+    ::-webkit-scrollbar-thumb { background: #3b2f1e; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #d4af37; }
+
+    /* SVG Room Interactive Hover */
+    .svg-room { cursor: pointer; transition: all 0.2s ease; }
+    .svg-room:hover .room-rect {
+      fill: #2b2116;
+      stroke: #f2cc65;
+      stroke-width: 2.5;
+    }
+    .svg-room.active-room .room-rect {
+      fill: rgba(212, 175, 55, 0.2);
+      stroke: #f2cc65;
+      stroke-width: 3;
+    }
+    .svg-room.crime-scene .room-rect {
+      stroke: #dc2626;
+      stroke-dasharray: 7 3;
+    }
+
+    /* Evidence Board Obsidian Stone Slab Texture */
+    #evidence-canvas-area {
+      background-color: #100d0a;
+      background-image:
+        radial-gradient(rgba(212, 175, 55, 0.14) 1px, transparent 1px),
+        linear-gradient(to right, rgba(212, 175, 55, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(212, 175, 55, 0.03) 1px, transparent 1px);
+      background-size: 24px 24px, 48px 48px, 48px 48px;
+      touch-action: none;
+    }
+
+    .board-card {
+      position: absolute;
+      user-select: none;
+      touch-action: none;
+      transition: box-shadow 0.15s ease, border-color 0.15s ease;
+    }
+    .board-card.dragging {
+      z-index: 50 !important;
+      box-shadow: 0 18px 34px rgba(0, 0, 0, 0.75);
+      cursor: grabbing;
+    }
+    .board-card.string-selected {
+      box-shadow: 0 0 0 3px #dc2626, 0 0 22px rgba(220, 38, 38, 0.6);
+    }
+
+    .red-string-line {
+      cursor: pointer;
+      transition: stroke-width 0.15s ease;
+    }
+    .red-string-line:hover {
+      stroke: #f87171;
+      stroke-width: 5;
+    }
+
+    /* Volume Slider Accent */
+    input[type="range"].gold-slider {
+      accent-color: #d4af37;
+    }
+
+    @keyframes pulseGold {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.65; transform: scale(1.1); }
+    }
+    .animate-pulse-gold { animation: pulseGold 2s infinite; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in { animation: fadeIn 0.25s ease-out forwards; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col relative">
+
+  <!-- ==================== AMBIENT EGYPTIAN LAYERS ==================== -->
+  <div class="hieroglyph-bg" aria-hidden="true">
+    𓂀 𓋹 𓆣 𓁢 𓃭 𓇳 𓏤 𓂀 𓋹 𓆣 𓁢 𓃭 𓇳 𓏤 𓂀 𓋹 𓆣 𓁢 𓃭 𓇳 𓏤 𓂀 𓋹 𓆣 𓁢 𓃭 𓇳 𓏤 𓂀 𓋹 𓆣 𓁢 𓃭 𓇳 𓏤 𓂀 𓋹 𓆣 𓁢 𓃭 𓇳 𓏤 𓂀 𓋹 𓆣 𓁢 𓃭 𓇳 𓏤 𓂀 𓋹 𓆣 𓁢 𓃭 𓇳 𓏤
+  </div>
+  <div id="sand-container" class="sand-container" aria-hidden="true"></div>
+
+  <!-- ==================== TOAST NOTIFICATION CONTAINER ==================== -->
+  <div id="toast-container" class="fixed bottom-4 right-4 z-[100] flex flex-col gap-2 max-w-sm w-full px-4 sm:px-0 pointer-events-none"></div>
+
+  <!-- ==================== CUSTOM MODAL ==================== -->
+  <div id="custom-modal" class="fixed inset-0 z-[90] hidden items-center justify-center bg-black/85 backdrop-blur-sm p-4">
+    <div class="egypt-panel-strong rounded-2xl max-w-lg w-full p-6 animate-fade-in max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-[#d4af37]/30 pb-3 mb-4">
+        <h3 id="modal-title" class="font-egypt-th text-xl font-bold text-[#f2cc65]">แจ้งเตือน</h3>
+        <button onclick="closeModal()" class="text-[#d4af37]/70 hover:text-[#f2cc65] p-1 rounded-lg">✕</button>
+      </div>
+      <div id="modal-body" class="text-[#f5ebd6] text-sm leading-relaxed space-y-3"></div>
+      <div id="modal-footer" class="mt-6 flex justify-end gap-3"></div>
+    </div>
+  </div>
+
+  <!-- ==================== SCREEN 1: LOBBY ==================== -->
+  <section id="lobby-screen" class="relative z-10 flex-1 flex flex-col items-center justify-center p-4 sm:p-6 pt-16 sm:pt-10">
+    <!-- Top-Right Lobby Audio Controls (BGM Autoplay + Volume + SFX) -->
+    <div class="fixed top-3 right-3 sm:top-4 sm:right-5 z-50 flex flex-col items-end gap-1">
+      <div class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#14100c]/95 backdrop-blur border border-[#d4af37]/50 shadow-xl">
+        <button id="lobby-bgm-btn" onclick="AudioEngine.toggleBGM(event)" class="text-xs font-semibold text-[#f2cc65] hover:text-white flex items-center gap-1.5 transition" title="เปิด/ปิดเพลงประกอบระทึกขวัญ (BGM)">
+          <span id="lobby-bgm-icon">🎵</span>
+          <span id="lobby-bgm-label">BGM: เปิด</span>
+        </button>
+        <input id="lobby-bgm-volume-slider" type="range" min="0" max="100" value="45" oninput="AudioEngine.setBGMVolume(this.value)" class="gold-slider w-16 sm:w-20 h-1.5 cursor-pointer" title="ปรับความดัง BGM" />
+        <span class="text-[#d4af37]/30">|</span>
+        <button id="lobby-sfx-btn" onclick="AudioEngine.toggleSFX()" class="text-xs font-semibold text-[#f2cc65] hover:text-white transition" title="เปิด/ปิดเสียงเอฟเฟกต์ (SFX)">
+          🔊 SFX
+        </button>
+      </div>
+      <div id="bgm-unlock-hint" class="hidden text-[10px] px-2.5 py-0.5 rounded-full bg-[#1c1610]/90 border border-[#d4af37]/30 text-[#cbbba0] animate-pulse">
+        แตะหน้าจอเพื่อเริ่มเสียงเพลงประกอบ
+      </div>
+    </div>
+
+    <div class="max-w-5xl w-full space-y-6 animate-fade-in">
+      <!-- Header Banner -->
+      <div class="text-center space-y-2.5">
+        <!-- Eye of Horus SVG Emblem -->
+        <div class="flex justify-center mb-1">
+          <svg class="w-16 h-10 torch-glow" viewBox="0 0 120 70" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 36C26 16 52 10 82 14C96 16 106 23 110 28" stroke="#f2cc65" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M18 36C34 22 68 20 96 34C74 47 40 47 18 36Z" stroke="#d4af37" stroke-width="3" fill="rgba(29,78,137,0.35)"/>
+            <circle cx="57" cy="34" r="9.5" fill="#d4af37"/>
+            <circle cx="57" cy="34" r="4.5" fill="#0b0907"/>
+            <path d="M57 44V62" stroke="#d4af37" stroke-width="3" stroke-linecap="round"/>
+            <path d="M57 45C48 53 38 61 30 60C25 59 25 53 30 52" stroke="#f2cc65" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M72 43L88 58" stroke="#d4af37" stroke-width="2.8" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#991b1b]/35 border border-[#d4af37]/50 text-[#f2cc65] text-xs tracking-widest uppercase">
+          <span>𓂀</span> Ancient Egyptian Luxury Mystery <span>𓋹</span>
+        </div>
+        <h1 class="font-egypt-en text-3xl sm:text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-[#fff1c1] via-[#d4af37] to-[#b8860b] tracking-wider drop-shadow">
+          THE GRAND ECLIPSE
+        </h1>
+        <p class="font-egypt-th text-base sm:text-xl text-[#f2cc65] font-semibold tracking-wide">
+          โศกนาฏกรรมวิหารไอยคุปต์ — Murder at Floor 3
+        </p>
+        <p class="text-xs sm:text-sm text-[#cbbba0] max-w-2xl mx-auto leading-relaxed">
+          พายุทรายและพายุฝนตัดขาดเกาะวิหารแห่งนี้จากโลกภายนอก เวลา 23:30 น. พบร่าง <span class="text-[#f2cc65] font-semibold">คุณอคิน</span> เจ้าของโรงแรมเสียชีวิตใน <span class="text-red-400 font-semibold">Penthouse 301 (วิหารสุริยุปราคา)</span> หนึ่งใน 6 ผู้เข้าพักคือฆาตกร... จงเปิดโปงความจริงก่อนคำสาปจะกลืนกินทุกคน
+        </p>
+      </div>
+
+      <!-- Lobby Main Panel -->
+      <div class="egypt-panel rounded-2xl p-4 sm:p-6 space-y-6">
+        <!-- Mode Tabs -->
+        <div class="flex flex-wrap gap-2 border-b border-[#d4af37]/25 pb-4">
+          <button id="btn-mode-single" onclick="switchLobbyMode('single')" class="flex-1 sm:flex-none px-5 py-2.5 rounded-xl font-semibold text-sm transition bg-gradient-to-r from-[#d4af37] to-[#b8860b] text-[#0b0907] shadow-lg">
+            𓂀 เล่นคนเดียวกับ AI (Single-Player)
+          </button>
+          <button id="btn-mode-multi" onclick="switchLobbyMode('multi')" class="flex-1 sm:flex-none px-5 py-2.5 rounded-xl font-semibold text-sm transition bg-[#14100c] text-[#cbbba0] hover:bg-[#241c14] border border-[#d4af37]/30">
+            🌐 Multiplayer (สร้าง/เข้าห้อง)
+          </button>
+        </div>
+
+        <!-- Multiplayer Panel -->
+        <div id="multiplayer-panel" class="hidden bg-[#14100c]/90 border border-[#d4af37]/30 rounded-xl p-4 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h3 class="font-egypt-th text-base font-bold text-[#f2cc65]">ห้องสืบสวนร่วมกัน (Room Code)</h3>
+              <p class="text-xs text-[#a8987e]">สร้างรหัสห้อง 6 หลักเพื่อชวนเพื่อน (โครงสร้างพร้อมเชื่อมต่อ PeerJS/Firebase — หากผู้เล่นไม่ครบ 6 คน AI จะเติมทีมอัตโนมัติ)</p>
+            </div>
+            <button onclick="generateRoomCode()" class="px-4 py-2 rounded-lg bg-[#1c1610] hover:bg-[#2b2117] border border-[#d4af37]/50 text-[#f2cc65] text-xs font-semibold">
+              🔄 สุ่มรหัสห้องใหม่
+            </button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="bg-[#0b0907]/80 p-3 rounded-xl border border-[#d4af37]/25 flex items-center justify-between">
+              <div>
+                <span class="text-[11px] text-[#a8987e] block">รหัสห้องของคุณ</span>
+                <span id="room-code-display" class="font-mono text-2xl font-bold tracking-widest text-[#f2cc65]">ANUB42</span>
+              </div>
+              <button onclick="copyRoomLink()" class="px-3 py-2 rounded-lg bg-[#d4af37]/20 hover:bg-[#d4af37]/30 text-[#f2cc65] text-xs font-semibold border border-[#d4af37]/40">
+                📋 คัดลอกลิงก์
+              </button>
+            </div>
+            <div class="bg-[#0b0907]/80 p-3 rounded-xl border border-[#d4af37]/25 flex items-center gap-2">
+              <input id="join-room-input" type="text" maxlength="6" placeholder="กรอกรหัสห้อง 6 หลัก..." class="flex-1 bg-[#14100c] border border-[#d4af37]/30 rounded-lg px-3 py-2 text-sm text-[#f5ebd6] uppercase focus:outline-none focus:border-[#f2cc65]" />
+              <button onclick="joinRoomMock()" class="px-4 py-2 rounded-lg bg-[#991b1b] hover:bg-red-800 text-white text-xs font-semibold">
+                เข้าห้อง
+              </button>
+            </div>
+          </div>
+          <div class="text-xs text-[#14b8a6] flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-[#14b8a6] animate-pulse"></span>
+            <span>สถานะห้อง: พร้อมเปิดประตูวิหาร (คุณ 1 คน + AI เติมทีม 5 คน)</span>
+          </div>
+        </div>
+
+        <!-- Character Selection (Cartouche Cards) -->
+        <div>
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <h2 class="font-egypt-th text-lg font-bold text-[#f2cc65]">1. เลือกตัวละครผู้ต้องสงสัย (Cartouche)</h2>
+            <button onclick="selectRandomCharacter()" class="text-xs px-3 py-1.5 rounded-lg bg-[#14100c] hover:bg-[#241c14] text-[#f2cc65] border border-[#d4af37]/40">
+              🎲 สุ่มตัวละคร
+            </button>
+          </div>
+          <div id="character-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Role Preference & Start -->
+        <div class="flex flex-col md:flex-row items-stretch md:items-end justify-between gap-4 pt-4 border-t border-[#d4af37]/25">
+          <div class="space-y-2 flex-1">
+            <label class="font-egypt-th text-sm font-bold text-[#f2cc65] block">2. เลือกบทบาทลับที่ต้องการทดลองเล่น</label>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+              <button onclick="selectRolePref('random')" data-role="random" class="role-pref-btn px-3 py-2 rounded-xl text-xs font-semibold border border-[#d4af37]/30 bg-[#14100c] text-[#cbbba0] hover:border-[#f2cc65]">
+                🎲 สุ่มบทบาท
+              </button>
+              <button onclick="selectRolePref('detective')" data-role="detective" class="role-pref-btn px-3 py-2 rounded-xl text-xs font-semibold border border-[#f2cc65] bg-[#d4af37]/20 text-[#f2cc65]">
+                🔍 นักสืบ (แนะนำ)
+              </button>
+              <button onclick="selectRolePref('innocent')" data-role="innocent" class="role-pref-btn px-3 py-2 rounded-xl text-xs font-semibold border border-[#d4af37]/30 bg-[#14100c] text-[#cbbba0] hover:border-[#f2cc65]">
+                👤 แขกผู้บริสุทธิ์
+              </button>
+              <button onclick="selectRolePref('killer')" data-role="killer" class="role-pref-btn px-3 py-2 rounded-xl text-xs font-semibold border border-[#d4af37]/30 bg-[#14100c] text-[#cbbba0] hover:border-red-500">
+                🔪 ฆาตกร
+              </button>
+            </div>
+          </div>
+
+          <button onclick="startGame()" class="px-8 py-3.5 rounded-xl bg-gradient-to-r from-[#f2cc65] via-[#d4af37] to-[#b8860b] hover:brightness-110 text-[#0b0907] font-bold text-base shadow-xl transition transform hover:scale-[1.02] active:scale-95">
+            𓋹 เปิดประตูวิหาร เริ่มสืบสวน
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SCREEN 2: MAIN GAMEPLAY ==================== -->
+  <section id="game-screen" class="relative z-10 hidden flex-1 flex-col min-h-screen">
+    <!-- Top HUD Bar -->
+    <header class="sticky top-0 z-40 bg-[#0b0907]/95 backdrop-blur border-b border-[#d4af37]/40 px-3 sm:px-5 py-2.5 shadow-xl">
+      <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+        <!-- Brand & Round/Phase/Timer -->
+        <div class="flex flex-wrap items-center gap-2.5">
+          <div class="hidden md:flex items-center gap-2">
+            <span class="text-xl text-[#f2cc65] torch-glow">𓂀</span>
+            <div>
+              <div class="font-egypt-en text-xs font-bold text-[#f2cc65] tracking-wider leading-tight">THE GRAND ECLIPSE</div>
+              <div class="text-[10px] text-[#a8987e]">วิหารสุริยุปราคา</div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2 bg-[#1c1610] px-3 py-1.5 rounded-xl border border-[#d4af37]/35">
+            <span id="hud-round" class="text-xs font-bold text-[#f2cc65]">รอบ 1/3</span>
+            <span class="text-[#d4af37]/40">|</span>
+            <span id="hud-phase" class="text-xs font-semibold text-[#f5ebd6]">เฟส 1: สำรวจ</span>
+            <span class="text-[#d4af37]/40">|</span>
+            <span id="hud-timer" class="font-mono text-xs font-bold text-[#14b8a6]">01:00</span>
+          </div>
+        </div>
+
+        <!-- Status Pills & Audio Controls -->
+        <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+          <!-- Secret Role Toggle -->
+          <button onclick="toggleRoleVisibility()" class="flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-[#1c1610] hover:bg-[#2a2016] border border-[#d4af37]/35 text-xs transition" title="คลิกเพื่อซ่อน/แสดงบทบาท">
+            <span>🎭</span>
+            <span id="hud-role-text" class="font-semibold text-[#f2cc65]">บทบาท: ซ่อน</span>
+          </button>
+
+          <!-- AP Counter -->
+          <div class="flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-[#1c1610] border border-[#d4af37]/30 text-xs">
+            <span class="text-[#f2cc65]">⚡ AP:</span>
+            <span id="hud-ap" class="font-bold text-white">3/3</span>
+          </div>
+
+          <!-- Wrong Votes Counter -->
+          <div class="flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-[#1c1610] border border-[#991b1b]/60 text-xs" title="หากโหวตผู้บริสุทธิ์ออกผิดตัวครบ 2 ครั้ง ฆาตกรจะชนะทันที">
+            <span class="text-red-400">❌ ผิด:</span>
+            <span id="hud-wrong-votes" class="font-bold text-white">0/2</span>
+          </div>
+
+          <!-- BGM Toggle + Volume Slider -->
+          <div class="flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-[#1c1610] border border-[#d4af37]/40">
+            <button id="btn-bgm" onclick="AudioEngine.toggleBGM(event)" class="text-xs font-semibold text-[#f2cc65] hover:text-white flex items-center gap-1" title="เปิด/ปิดเพลงประกอบระทึกขวัญ (BGM)">
+              <span id="icon-bgm">🎵</span>
+              <span id="label-bgm" class="hidden sm:inline">BGM: เปิด</span>
+            </button>
+            <input id="bgm-volume-slider" type="range" min="0" max="100" value="45" oninput="AudioEngine.setBGMVolume(this.value)" class="gold-slider w-14 sm:w-16 h-1.5 cursor-pointer" title="ปรับความดัง BGM" />
+          </div>
+
+          <!-- SFX Toggle -->
+          <button id="btn-sfx" onclick="AudioEngine.toggleSFX()" class="px-2.5 py-1.5 rounded-xl bg-[#1c1610] hover:bg-[#2a2016] border border-[#d4af37]/35 text-xs font-semibold text-[#f2cc65]" title="เปิด/ปิดเสียงเอฟเฟกต์ (SFX)">
+            🔊 SFX
+          </button>
+
+          <!-- Restart -->
+          <button onclick="confirmRestart()" class="px-2.5 py-1.5 rounded-xl bg-[#991b1b]/85 hover:bg-[#991b1b] text-white text-xs font-semibold border border-red-700/60">
+            เริ่มใหม่
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav class="bg-[#14100c]/95 border-b border-[#d4af37]/30 px-3 sm:px-5 pt-2">
+      <div class="max-w-7xl mx-auto flex items-center gap-1 sm:gap-2 overflow-x-auto">
+        <button onclick="switchTab('map')" id="tab-btn-map" class="nav-tab-btn px-4 py-2.5 text-xs sm:text-sm font-semibold rounded-t-xl border-b-2 border-[#f2cc65] text-[#f2cc65] bg-[#1c1610] whitespace-nowrap">
+          🏛️ ผังวิหาร (Floor Map)
+        </button>
+        <button onclick="switchTab('timeline')" id="tab-btn-timeline" class="nav-tab-btn px-4 py-2.5 text-xs sm:text-sm font-semibold rounded-t-xl border-b-2 border-transparent text-[#a8987e] hover:text-[#f5ebd6] whitespace-nowrap">
+          ⏳ บันทึกเวลา (Timeline & Log)
+        </button>
+        <button onclick="switchTab('board')" id="tab-btn-board" class="nav-tab-btn px-4 py-2.5 text-xs sm:text-sm font-semibold rounded-t-xl border-b-2 border-transparent text-[#a8987e] hover:text-[#f5ebd6] whitespace-nowrap">
+          📜 กระดานศิลาสืบสวน (Evidence Board) <span id="badge-clue-count" class="ml-1 px-1.5 py-0.5 text-[10px] rounded-full bg-[#d4af37] text-[#0b0907] font-bold">0</span>
+        </button>
+        <button onclick="switchTab('discussion')" id="tab-btn-discussion" class="nav-tab-btn px-4 py-2.5 text-xs sm:text-sm font-semibold rounded-t-xl border-b-2 border-transparent text-[#a8987e] hover:text-[#f5ebd6] whitespace-nowrap">
+          ⚖️ ประชุม & โหวตจับกุม <span id="badge-phase-alert" class="hidden ml-1 w-2 h-2 inline-block rounded-full bg-red-500 animate-ping"></span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Main Content Container -->
+    <main class="flex-1 max-w-7xl w-full mx-auto p-3 sm:p-5">
+
+      <!-- ==================== TAB 1: INTERACTIVE FLOOR MAP ==================== -->
+      <div id="tab-map" class="tab-content grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <!-- Left: SVG Map -->
+        <div class="lg:col-span-8 egypt-panel rounded-2xl p-4 flex flex-col gap-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="font-egypt-th text-lg font-bold text-[#f2cc65]">🏛️ ผังวิหารโรงแรม THE GRAND ECLIPSE</h2>
+              <p class="text-xs text-[#a8987e]">คลิกที่ห้องเพื่อดูรายละเอียดหรือเดินย้ายห้อง (ไอคอน 𓂀 = มีเบาะแสที่ยังไม่ได้ตรวจ)</p>
+            </div>
+            <!-- Floor Selector -->
+            <div class="flex items-center gap-1.5 bg-[#0b0907] p-1 rounded-xl border border-[#d4af37]/35">
+              <button onclick="selectFloor(1)" id="floor-btn-1" class="floor-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#1c1610] text-[#cbbba0]">ชั้น 1</button>
+              <button onclick="selectFloor(2)" id="floor-btn-2" class="floor-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#1c1610] text-[#cbbba0]">ชั้น 2</button>
+              <button onclick="selectFloor(3)" id="floor-btn-3" class="floor-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#d4af37] text-[#0b0907]">ชั้น 3 (จุดเกิดเหตุ)</button>
+            </div>
+          </div>
+
+          <!-- Responsive SVG Container -->
+          <div class="relative w-full bg-[#0b0907] rounded-xl border border-[#d4af37]/35 overflow-hidden">
+            <svg id="hotel-svg" viewBox="0 0 800 460" class="w-full h-auto block select-none"></svg>
+          </div>
+
+          <!-- Legend -->
+          <div class="flex flex-wrap items-center gap-4 text-[11px] text-[#a8987e] pt-1">
+            <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-[#d4af37]/30 border border-[#f2cc65] inline-block"></span> ห้องที่คุณอยู่</span>
+            <span class="flex items-center gap-1"><span class="w-3 h-3 rounded border border-red-500 border-dashed inline-block"></span> วิหารสุริยุปราคา (จุดพบศพ)</span>
+            <span class="flex items-center gap-1 text-[#f2cc65]">𓂀 มีเบาะแสซ่อนอยู่</span>
+            <span class="flex items-center gap-1">👤 ตำแหน่งผู้เข้าพัก</span>
+          </div>
+        </div>
+
+        <!-- Right: Action Panel -->
+        <div class="lg:col-span-4 flex flex-col gap-4">
+          <div class="egypt-panel rounded-2xl p-4 space-y-4">
+            <div class="flex items-center justify-between border-b border-[#d4af37]/25 pb-2.5">
+              <div>
+                <span class="text-[11px] text-[#a8987e]">ตำแหน่งปัจจุบันของคุณ</span>
+                <h3 id="panel-current-room" class="font-egypt-th text-base font-bold text-[#f2cc65]">โถงลิฟต์ชั้น 3</h3>
+              </div>
+              <span id="panel-player-badge" class="text-xs px-2.5 py-1 rounded-lg bg-[#14100c] border border-[#d4af37]/40 text-[#f2cc65]">คุณ</span>
+            </div>
+
+            <!-- Selected Room Info -->
+            <div class="bg-[#14100c]/90 rounded-xl p-3 border border-[#d4af37]/25 space-y-2">
+              <div class="flex items-center justify-between">
+                <span id="sel-room-name" class="font-bold text-sm text-[#f5ebd6]">Penthouse 301</span>
+                <span id="sel-room-floor" class="text-[11px] text-[#d4af37]">ชั้น 3</span>
+              </div>
+              <p id="sel-room-desc" class="text-xs text-[#a8987e]">วิหารสุริยุปราคา ห้องพักส่วนตัวของคุณอคิน จุดพบศพเวลา 23:30 น.</p>
+              <div id="sel-room-occupants" class="flex flex-wrap gap-1.5 pt-1"></div>
+              <div id="sel-room-actions" class="pt-2 flex flex-col gap-2"></div>
+            </div>
+
+            <!-- Role Special Skill -->
+            <div class="bg-[#14100c]/90 rounded-xl p-3 border border-[#14b8a6]/40 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-[#14b8a6]">𓆣 พลังพิเศษประจำบทบาท</span>
+                <span id="skill-status-badge" class="text-[10px] px-2 py-0.5 rounded bg-[#14b8a6]/20 text-[#14b8a6]">พร้อมใช้ (1/รอบ)</span>
+              </div>
+              <p id="skill-desc" class="text-[11px] text-[#cbbba0]">ตรวจสอบระบบเพื่อหาจุดผิดปกติใน Keycard Log</p>
+              <div id="skill-buttons" class="flex flex-col gap-1.5"></div>
+            </div>
+
+            <!-- End Investigation Phase -->
+            <button id="btn-end-investigation" onclick="startDiscussionPhase()" class="w-full py-3 rounded-xl bg-gradient-to-r from-[#991b1b] to-[#7f1d1d] hover:from-red-700 hover:to-red-900 text-[#f5ebd6] font-bold text-sm shadow-lg border border-[#d4af37]/40 transition">
+              🔔 ลั่นฆ้องจบเฟสสำรวจ → เข้าห้องประชุม
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== TAB 2: TIMELINE & KEYCARD LOG ==================== -->
+      <div id="tab-timeline" class="tab-content hidden space-y-4">
+        <div class="egypt-panel rounded-2xl p-4 sm:p-5 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h2 class="font-egypt-th text-lg font-bold text-[#f2cc65]">⏳ บันทึกเวลา & Keycard Log</h2>
+              <p class="text-xs text-[#a8987e]">เปรียบเทียบเวลาแตะคีย์การ์ดเข้า-ออกห้องของแขกทั้ง 6 คน (คลิกที่ช่องเวลาเพื่อ Highlight จับพิรุธ)</p>
+            </div>
+            <!-- Filters -->
+            <div class="flex flex-wrap items-center gap-2">
+              <select id="filter-char" onchange="renderTimeline()" class="bg-[#14100c] border border-[#d4af37]/35 rounded-lg px-3 py-1.5 text-xs text-[#f5ebd6] focus:border-[#f2cc65] focus:outline-none">
+                <option value="all">ผู้เข้าพักทั้งหมด</option>
+              </select>
+              <select id="filter-floor" onchange="renderTimeline()" class="bg-[#14100c] border border-[#d4af37]/35 rounded-lg px-3 py-1.5 text-xs text-[#f5ebd6] focus:border-[#f2cc65] focus:outline-none">
+                <option value="all">ทุกชั้น / ทุกห้อง</option>
+                <option value="1">เฉพาะชั้น 1</option>
+                <option value="2">เฉพาะชั้น 2</option>
+                <option value="3">เฉพาะชั้น 3 (จุดเกิดเหตุ)</option>
+              </select>
+              <button onclick="clearTimelineHighlights()" class="px-3 py-1.5 rounded-lg bg-[#1c1610] hover:bg-[#2a2016] text-xs text-[#f2cc65] border border-[#d4af37]/35">
+                ล้าง Highlight
+              </button>
+            </div>
+          </div>
+
+          <!-- Visual Timeline Table -->
+          <div class="overflow-x-auto rounded-xl border border-[#d4af37]/30">
+            <table class="w-full text-left border-collapse min-w-[760px]">
+              <thead>
+                <tr class="bg-[#14100c] text-[#f2cc65] text-xs border-b border-[#d4af37]/30">
+                  <th class="p-3 font-semibold sticky left-0 bg-[#14100c] z-10 w-40">ผู้เข้าพัก</th>
+                  <th class="p-2.5 text-center">21:00</th>
+                  <th class="p-2.5 text-center">21:30</th>
+                  <th class="p-2.5 text-center">22:00</th>
+                  <th class="p-2.5 text-center">22:30</th>
+                  <th class="p-2.5 text-center bg-[#991b1b]/30 text-red-300">22:45</th>
+                  <th class="p-2.5 text-center bg-[#991b1b]/30 text-red-300">23:00</th>
+                  <th class="p-2.5 text-center bg-[#991b1b]/30 text-red-300">23:15</th>
+                  <th class="p-2.5 text-center">23:30</th>
+                </tr>
+              </thead>
+              <tbody id="timeline-table-body" class="divide-y divide-[#d4af37]/15 text-xs"></tbody>
+            </table>
+          </div>
+
+          <!-- Detailed Chronological Log -->
+          <div>
+            <h3 class="font-egypt-th text-sm font-bold text-[#f2cc65] mb-2">📋 บันทึกคีย์การ์ดแบบละเอียด (รวมการเคลื่อนไหวในแต่ละรอบ)</h3>
+            <div id="detailed-log-list" class="max-h-64 overflow-y-auto space-y-1.5 bg-[#0b0907]/85 p-3 rounded-xl border border-[#d4af37]/25"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== TAB 3: EVIDENCE BOARD ==================== -->
+      <div id="tab-board" class="tab-content hidden space-y-3">
+        <!-- Toolbar -->
+        <div class="egypt-panel rounded-2xl p-3 sm:p-4 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="font-egypt-th text-base sm:text-lg font-bold text-[#f2cc65]">📜 กระดานศิลาสืบสวน (Evidence Board)</h2>
+            <p class="text-[11px] text-[#a8987e]">ลากวางการ์ดได้อย่างอิสระ | เปิดโหมดเชือกแดงแล้วคลิก 2 การ์ดเพื่อลากเส้นเชื่อมโยง (คลิกที่เส้นเพื่อลบ)</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="btn-string-mode" onclick="toggleStringMode()" class="px-3.5 py-2 rounded-xl text-xs font-bold border border-[#d4af37]/40 bg-[#14100c] text-[#f5ebd6] hover:border-red-500 transition">
+              🧵 โหมดลากเชือกแดง: ปิด
+            </button>
+            <button onclick="autoArrangeBoard()" class="px-3 py-2 rounded-xl text-xs font-semibold bg-[#14100c] hover:bg-[#241c14] text-[#f2cc65] border border-[#d4af37]/35">
+              📐 จัดเรียงการ์ด
+            </button>
+            <button onclick="resetEvidenceBoard()" class="px-3 py-2 rounded-xl text-xs font-semibold bg-[#991b1b]/80 hover:bg-[#991b1b] text-white border border-red-700/60">
+              🗑️ รีเซ็ตกระดาน
+            </button>
+          </div>
+        </div>
+
+        <!-- Board + Notepad Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <div class="lg:col-span-9 relative rounded-2xl border border-[#d4af37]/45 overflow-hidden shadow-2xl" style="height: 560px;">
+            <div id="evidence-canvas-area" class="relative w-full h-full overflow-auto">
+              <div id="board-inner" class="relative" style="width: 1100px; height: 750px;">
+                <svg id="board-strings-svg" class="absolute inset-0 w-full h-full pointer-events-none z-20"></svg>
+                <div id="board-cards-layer" class="absolute inset-0 z-10"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Detective Notepad -->
+          <div class="lg:col-span-3 egypt-panel rounded-2xl p-4 flex flex-col gap-3">
+            <div class="flex items-center justify-between">
+              <h3 class="font-egypt-th text-sm font-bold text-[#f2cc65]">🪶 บันทึกปาปิรุส</h3>
+              <span class="text-[10px] text-[#14b8a6]">บันทึกอัตโนมัติ</span>
+            </div>
+            <textarea id="board-notepad" oninput="saveBoardState()" placeholder="จดข้อสันนิษฐาน เวลาเกิดเหตุ อาวุธ หรือคำให้การที่ขัดแย้งกันที่นี่..." class="flex-1 min-h-[200px] bg-[#0b0907]/90 border border-[#d4af37]/30 rounded-xl p-3 text-xs text-[#f5ebd6] leading-relaxed focus:outline-none focus:border-[#f2cc65] resize-none"></textarea>
+            <div class="text-[11px] text-[#a8987e] space-y-1 bg-[#0b0907]/70 p-2.5 rounded-xl border border-[#d4af37]/20">
+              <div class="font-semibold text-[#f2cc65]">สีสถานะบนกระดาน:</div>
+              <div>🔴 ขอบแดง = น่าสงสัย</div>
+              <div>🟢 ขอบเทอร์ควอยซ์ = พ้นข้อกล่าวหา</div>
+              <div>🟡 ขอบทอง = เบาะแส / คำให้การ</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== TAB 4: DISCUSSION & VOTING ==================== -->
+      <div id="tab-discussion" class="tab-content hidden grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <!-- Left: Chat & Interrogation -->
+        <div class="lg:col-span-8 egypt-panel rounded-2xl p-4 flex flex-col gap-3" style="min-height: 540px;">
+          <div class="flex items-center justify-between border-b border-[#d4af37]/25 pb-2.5">
+            <div>
+              <h2 class="font-egypt-th text-lg font-bold text-[#f2cc65]">⚖️ ลานพิพากษา & สอบปากคำ</h2>
+              <p class="text-xs text-[#a8987e]">ซักถามผู้ต้องสงสัยและกด "📌 ปักหมุด" เพื่อส่งคำให้การขึ้นกระดานศิลา</p>
+            </div>
+            <span id="chat-phase-badge" class="text-xs px-2.5 py-1 rounded-lg bg-[#14100c] text-[#f2cc65] border border-[#d4af37]/35">รอเฟสประชุม</span>
+          </div>
+
+          <div id="chat-messages" class="flex-1 max-h-[340px] overflow-y-auto space-y-2.5 p-3 bg-[#0b0907]/85 rounded-xl border border-[#d4af37]/25"></div>
+
+          <!-- Interrogation Controls -->
+          <div class="bg-[#14100c]/90 p-3 rounded-xl border border-[#d4af37]/30 space-y-2.5">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-xs font-semibold text-[#f2cc65]">ซักถามผู้ต้องสงสัย:</span>
+              <select id="interrogate-target" class="bg-[#1c1610] border border-[#d4af37]/40 rounded-lg px-2.5 py-1.5 text-xs text-[#f5ebd6] focus:border-[#f2cc65] focus:outline-none"></select>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <button onclick="askSuspect('alibi')" class="text-left px-3 py-2 rounded-lg bg-[#1c1610] hover:bg-[#2a2016] border border-[#d4af37]/30 text-xs text-[#f5ebd6] transition">
+                ❓ "คุณอยู่ที่ไหนตอน 22:45–23:15 น.?"
+              </button>
+              <button onclick="askSuspect('floor3')" class="text-left px-3 py-2 rounded-lg bg-[#1c1610] hover:bg-[#2a2016] border border-[#d4af37]/30 text-xs text-[#f5ebd6] transition">
+                ❓ "คุณเห็นใครแถวชั้น 3 บ้าง?"
+              </button>
+              <button onclick="askSuspect('suspect')" class="text-left px-3 py-2 rounded-lg bg-[#1c1610] hover:bg-[#2a2016] border border-[#d4af37]/30 text-xs text-[#f5ebd6] transition">
+                ❓ "คุณสงสัยใครมากที่สุด?"
+              </button>
+              <button onclick="askSuspect('log')" class="text-left px-3 py-2 rounded-lg bg-[#1c1610] hover:bg-[#2a2016] border border-[#d4af37]/30 text-xs text-[#f5ebd6] transition">
+                ❓ "อธิบายบันทึกคีย์การ์ดของคุณหน่อย"
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Voting Panel -->
+        <div class="lg:col-span-4 egypt-panel rounded-2xl p-4 flex flex-col gap-3">
+          <div class="border-b border-[#d4af37]/25 pb-2.5">
+            <h3 class="font-egypt-th text-base font-bold text-[#f2cc65]">⚖️ ตาชั่งอนูบิส — โหวตจับกุม</h3>
+            <p class="text-xs text-[#a8987e]">ชี้ตัวฆาตกร หรือข้ามการโหวตหากหลักฐานยังไม่ชัดเจน</p>
+          </div>
+
+          <div id="voting-list" class="space-y-2 flex-1"></div>
+
+          <div class="space-y-2 pt-2 border-t border-[#d4af37]/25">
+            <button id="btn-go-vote" onclick="startVotingPhase()" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-[#f2cc65] to-[#d4af37] hover:brightness-110 text-[#0b0907] font-bold text-xs shadow transition">
+              ⚖️ เปิดหีบโหวตจับกุม (เข้าเฟส 3)
+            </button>
+            <button id="btn-skip-vote" onclick="castPlayerVote('skip')" class="hidden w-full py-2.5 rounded-xl bg-[#14100c] hover:bg-[#241c14] text-[#cbbba0] font-semibold text-xs border border-[#d4af37]/35 transition">
+              ⏭️ ข้ามการโหวต (Skip)
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </section>
+
+  <!-- ==================== JAVASCRIPT GAME & AUDIO ENGINE ==================== -->
+  <script>
+    /* =========================================================================
+       1. PROCEDURAL EGYPTIAN SUSPENSE BGM & SFX ENGINE (WEB AUDIO API)
+       ========================================================================= */
+    const AudioEngine = {
+      ctx: null,
+      bgmEnabled: true,
+      bgmRunning: false,
+      waitingForUnlock: false,
+      sfxEnabled: true,
+      bgmVolume: 0.45,
+      intensity: 'normal', // 'normal' | 'tense'
+      masterBGMGain: null,
+      delayNode: null,
+      droneNodes: [],
+      windNode: null,
+      seqTimer: null,
+      step: 0,
+
+      // Hijaz / Double Harmonic Major (D Egyptian Scale: D, Eb, F#, G, A, Bb, C#, D)
+      hijazScale: [146.83, 155.56, 185.00, 196.00, 220.00, 233.08, 277.18, 293.66, 311.13, 369.99],
+      melodyPattern: [0, 2, 1, 0, 4, 3, 2, 1, 0, 5, 4, 2, 1, 0, 7, 6],
+
+      init() {
+        if (!this.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          this.ctx = new AudioCtx();
+
+          // Master BGM Gain
+          this.masterBGMGain = this.ctx.createGain();
+          this.masterBGMGain.gain.setValueAtTime(this.bgmVolume * 0.55, this.ctx.currentTime);
+          this.masterBGMGain.connect(this.ctx.destination);
+
+          // Eerie Tomb Echo Delay for Oud/Harp
+          this.delayNode = this.ctx.createDelay(1.0);
+          this.delayNode.delayTime.setValueAtTime(0.38, this.ctx.currentTime);
+          const delayFeedback = this.ctx.createGain();
+          delayFeedback.gain.setValueAtTime(0.38, this.ctx.currentTime);
+          const delayFilter = this.ctx.createBiquadFilter();
+          delayFilter.type = 'lowpass';
+          delayFilter.frequency.setValueAtTime(1400, this.ctx.currentTime);
+
+          this.delayNode.connect(delayFilter);
+          delayFilter.connect(delayFeedback);
+          delayFeedback.connect(this.delayNode);
+          delayFilter.connect(this.masterBGMGain);
+        }
+        if (this.ctx && this.ctx.state === 'suspended') {
+          this.ctx.resume().catch(() => {});
+        }
+      },
+
+      attemptAutoplay() {
+        if (!this.bgmEnabled) {
+          this.updateAudioUI();
+          return;
+        }
+        this.init();
+        if (!this.ctx) return;
+
+        if (this.ctx.state === 'running') {
+          this.waitingForUnlock = false;
+          this.startBGM();
+        } else {
+          // Browser Autoplay Policy suspended AudioContext: unlock on first interaction
+          this.waitingForUnlock = true;
+          this.updateAudioUI();
+
+          const unlockHandler = (e) => {
+            // If user directly clicked a BGM toggle button, let toggleBGM handle it
+            if (e.target && e.target.closest && (e.target.closest('#lobby-bgm-btn') || e.target.closest('#btn-bgm'))) {
+              cleanup();
+              return;
+            }
+            if (!this.bgmEnabled) {
+              cleanup();
+              return;
+            }
+            this.init();
+            if (this.ctx) {
+              this.ctx.resume().then(() => {
+                this.waitingForUnlock = false;
+                if (this.bgmEnabled && !this.bgmRunning) {
+                  this.startBGM();
+                }
+                this.updateAudioUI();
+              }).catch(() => {});
+            }
+            cleanup();
+          };
+
+          const cleanup = () => {
+            window.removeEventListener('pointerdown', unlockHandler, true);
+            window.removeEventListener('click', unlockHandler, true);
+            window.removeEventListener('touchstart', unlockHandler, true);
+            window.removeEventListener('keydown', unlockHandler, true);
+          };
+
+          window.addEventListener('pointerdown', unlockHandler, true);
+          window.addEventListener('click', unlockHandler, true);
+          window.addEventListener('touchstart', unlockHandler, true);
+          window.addEventListener('keydown', unlockHandler, true);
+        }
+      },
+
+      startBGM() {
+        this.init();
+        if (!this.ctx || this.bgmRunning) return;
+        this.bgmEnabled = true;
+        this.bgmRunning = true;
+        this.waitingForUnlock = false;
+        this.updateAudioUI();
+
+        // Layer 1: Dark Tomb Drone & Sub-Bass Pulse (D1 + A1 detuned)
+        const now = this.ctx.currentTime;
+        const droneFilter = this.ctx.createBiquadFilter();
+        droneFilter.type = 'lowpass';
+        droneFilter.frequency.setValueAtTime(150, now);
+
+        const droneGain = this.ctx.createGain();
+        droneGain.gain.setValueAtTime(0.001, now);
+        droneGain.gain.exponentialRampToValueAtTime(0.24, now + 1.5);
+
+        const osc1 = this.ctx.createOscillator();
+        osc1.type = 'sawtooth';
+        osc1.frequency.setValueAtTime(36.71, now); // D1
+
+        const osc2 = this.ctx.createOscillator();
+        osc2.type = 'triangle';
+        osc2.frequency.setValueAtTime(55.0, now); // A1
+
+        // Slow LFO modulating drone filter for eerie breathing feel
+        const lfo = this.ctx.createOscillator();
+        const lfoGain = this.ctx.createGain();
+        lfo.frequency.setValueAtTime(0.14, now);
+        lfoGain.gain.setValueAtTime(55, now);
+        lfo.connect(lfoGain);
+        lfoGain.connect(droneFilter.frequency);
+
+        osc1.connect(droneFilter);
+        osc2.connect(droneFilter);
+        droneFilter.connect(droneGain);
+        droneGain.connect(this.masterBGMGain);
+
+        osc1.start();
+        osc2.start();
+        lfo.start();
+        this.droneNodes = [osc1, osc2, lfo, droneGain];
+
+        // Layer 4: Ghostly Desert Wind (Filtered Noise)
+        const bufferSize = this.ctx.sampleRate * 2;
+        const noiseBuffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
+        const output = noiseBuffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) output[i] = Math.random() * 2 - 1;
+
+        const whiteNoise = this.ctx.createBufferSource();
+        whiteNoise.buffer = noiseBuffer;
+        whiteNoise.loop = true;
+
+        const windFilter = this.ctx.createBiquadFilter();
+        windFilter.type = 'bandpass';
+        windFilter.frequency.setValueAtTime(520, now);
+        windFilter.Q.setValueAtTime(3.5, now);
+
+        const windGain = this.ctx.createGain();
+        windGain.gain.setValueAtTime(0.035, now);
+
+        whiteNoise.connect(windFilter);
+        windFilter.connect(windGain);
+        windGain.connect(this.masterBGMGain);
+        whiteNoise.start();
+        this.windNode = whiteNoise;
+
+        // Start Sequencer for Layer 2 (Oud/Harp) & Layer 3 (Heartbeat/Frame Drum)
+        this.restartSequencer();
+      },
+
+      restartSequencer() {
+        if (this.seqTimer) clearInterval(this.seqTimer);
+        if (!this.bgmEnabled) return;
+        const intervalMs = this.intensity === 'tense' ? 320 : 480;
+        this.seqTimer = setInterval(() => this.tickSequencer(), intervalMs);
+      },
+
+      setIntensity(level) {
+        if (this.intensity === level) return;
+        this.intensity = level;
+        if (this.bgmEnabled) this.restartSequencer();
+      },
+
+      tickSequencer() {
+        if (!this.bgmEnabled || !this.ctx) return;
+        const now = this.ctx.currentTime;
+        const s = this.step % 16;
+
+        // Layer 3: Suspense Heartbeat / Frame Drum
+        if (s % 4 === 0 || (this.intensity === 'tense' && s % 4 === 1)) {
+          this.playFrameDrum(now, s % 4 === 0 ? 0.34 : 0.18);
+        } else if (s % 4 === 3 && Math.random() < 0.35) {
+          this.playFrameDrum(now, 0.14);
+        }
+
+        // Layer 2: Plucked Oud / Ancient Harp in Hijaz Scale
+        const shouldPluck = this.intensity === 'tense' ? (s % 2 === 0 || Math.random() < 0.35) : (s % 2 === 0 && Math.random() < 0.72);
+        if (shouldPluck) {
+          const idx = this.melodyPattern[s];
+          const freq = this.hijazScale[idx] * (Math.random() < 0.2 ? 2 : 1);
+          this.playOudPluck(now, freq);
+        }
+
+        this.step++;
+      },
+
+      playFrameDrum(time, vol) {
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(92, time);
+        osc.frequency.exponentialRampToValueAtTime(36, time + 0.14);
+        gain.gain.setValueAtTime(vol, time);
+        gain.gain.exponentialRampToValueAtTime(0.001, time + 0.22);
+        osc.connect(gain);
+        gain.connect(this.masterBGMGain);
+        osc.start(time);
+        osc.stop(time + 0.24);
+      },
+
+      playOudPluck(time, freq) {
+        const osc = this.ctx.createOscillator();
+        const filter = this.ctx.createBiquadFilter();
+        const gain = this.ctx.createGain();
+
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(freq, time);
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(2200, time);
+        filter.frequency.exponentialRampToValueAtTime(420, time + 0.45);
+
+        gain.gain.setValueAtTime(0.16, time);
+        gain.gain.exponentialRampToValueAtTime(0.001, time + 0.55);
+
+        osc.connect(filter);
+        filter.connect(gain);
+        gain.connect(this.masterBGMGain);
+        gain.connect(this.delayNode);
+
+        osc.start(time);
+        osc.stop(time + 0.6);
+      },
+
+      stopBGM() {
+        this.bgmEnabled = false;
+        this.bgmRunning = false;
+        this.waitingForUnlock = false;
+        if (this.seqTimer) {
+          clearInterval(this.seqTimer);
+          this.seqTimer = null;
+        }
+        this.droneNodes.forEach(n => { try { if (n.stop) n.stop(); } catch (e) {} });
+        this.droneNodes = [];
+        if (this.windNode) {
+          try { this.windNode.stop(); } catch (e) {}
+          this.windNode = null;
+        }
+        this.updateAudioUI();
+      },
+
+      toggleBGM(e) {
+        if (e && e.stopPropagation) e.stopPropagation();
+        if (this.bgmEnabled && this.bgmRunning) {
+          this.stopBGM();
+          showToast('ปิดเพลงประกอบ (BGM) แล้ว', 'info');
+        } else if (this.bgmEnabled && this.waitingForUnlock) {
+          // User clicked BGM button while waiting for unlock -> turn OFF immediately
+          this.stopBGM();
+          showToast('ปิดเพลงประกอบ (BGM) แล้ว', 'info');
+        } else {
+          this.startBGM();
+          showToast('เปิดเพลงประกอบแนวระทึกขวัญไอยคุปต์แล้ว 🎵', 'success');
+        }
+      },
+
+      setBGMVolume(val) {
+        this.bgmVolume = Number(val) / 100;
+        const s1 = document.getElementById('bgm-volume-slider');
+        const s2 = document.getElementById('lobby-bgm-volume-slider');
+        if (s1 && s1.value !== String(val)) s1.value = val;
+        if (s2 && s2.value !== String(val)) s2.value = val;
+        if (this.masterBGMGain && this.ctx) {
+          this.masterBGMGain.gain.setTargetAtTime(this.bgmVolume * 0.55, this.ctx.currentTime, 0.05);
+        }
+      },
+
+      toggleSFX() {
+        this.sfxEnabled = !this.sfxEnabled;
+        this.updateAudioUI();
+        showToast(this.sfxEnabled ? 'เปิดเสียงเอฟเฟกต์ (SFX) แล้ว' : 'ปิดเสียงเอฟเฟกต์ (SFX) แล้ว', 'info');
+      },
+
+      updateAudioUI() {
+        const iconBgm = document.getElementById('icon-bgm');
+        const labelBgm = document.getElementById('label-bgm');
+        const lobbyIcon = document.getElementById('lobby-bgm-icon');
+        const lobbyLabel = document.getElementById('lobby-bgm-label');
+        const unlockHint = document.getElementById('bgm-unlock-hint');
+        const btnSfx = document.getElementById('btn-sfx');
+        const lobbySfx = document.getElementById('lobby-sfx-btn');
+
+        const isOn = this.bgmEnabled;
+        if (iconBgm) iconBgm.textContent = isOn ? '🎵' : '🔇';
+        if (labelBgm) labelBgm.textContent = isOn ? 'BGM: เปิด' : 'BGM: ปิด';
+        if (lobbyIcon) lobbyIcon.textContent = isOn ? '🎵' : '🔇';
+        if (lobbyLabel) lobbyLabel.textContent = isOn ? 'BGM: เปิด' : 'BGM: ปิด';
+
+        if (unlockHint) {
+          if (this.bgmEnabled && this.waitingForUnlock) unlockHint.classList.remove('hidden');
+          else unlockHint.classList.add('hidden');
+        }
+
+        if (btnSfx) btnSfx.textContent = this.sfxEnabled ? '🔊 SFX' : '🔇 SFX';
+        if (lobbySfx) lobbySfx.textContent = this.sfxEnabled ? '🔊 SFX' : '🔇 SFX';
+      },
+
+      // SFX Helpers
+      playTone(freq, type = 'sine', duration = 0.14, volume = 0.1, delay = 0) {
+        if (!this.sfxEnabled) return;
+        try {
+          this.init();
+          if (!this.ctx) return;
+          const t = this.ctx.currentTime + delay;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, t);
+          gain.gain.setValueAtTime(volume, t);
+          gain.gain.exponentialRampToValueAtTime(0.001, t + duration);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(t);
+          osc.stop(t + duration);
+        } catch (e) {}
+      },
+      keycard() {
+        this.playTone(587.33, 'sine', 0.09, 0.09, 0);
+        this.playTone(880.00, 'sine', 0.14, 0.08, 0.07);
+      },
+      door() {
+        this.playTone(110, 'sawtooth', 0.22, 0.07, 0);
+        this.playTone(75, 'triangle', 0.25, 0.09, 0.08);
+      },
+      clue() {
+        this.playTone(293.66, 'triangle', 0.15, 0.1, 0);
+        this.playTone(369.99, 'triangle', 0.15, 0.1, 0.1);
+        this.playTone(440.00, 'triangle', 0.22, 0.1, 0.2);
+        this.playTone(587.33, 'sine', 0.35, 0.1, 0.3);
+      },
+      gong() {
+        this.playTone(146.83, 'sawtooth', 1.1, 0.08, 0);
+        this.playTone(220.00, 'triangle', 1.0, 0.07, 0.02);
+        this.playTone(277.18, 'sine', 0.8, 0.05, 0.04);
+      },
+      tick() {
+        this.playTone(980, 'square', 0.03, 0.04, 0);
+      },
+      pin() {
+        this.playTone(620, 'triangle', 0.05, 0.06, 0);
+      },
+      vote() {
+        this.playTone(185, 'sawtooth', 0.22, 0.07, 0);
+        this.playTone(146.83, 'sawtooth', 0.35, 0.07, 0.15);
+      }
+    };
+
+    /* =========================================================================
+       2. STATIC GAME DATA: CHARACTERS, EGYPTIAN ROOMS & WEAPONS
+       ========================================================================= */
+    const CHARACTERS = [
+      {
+        id: 'wit', name: 'ดร.วิชญ์', room: 'r201', roomLabel: 'ห้อง 201',
+        roleTitle: 'หุ้นส่วนธุรกิจ / นักโบราณคดี', avatar: '🧑‍🔬', color: '#38bdf8',
+        personality: 'สุขุม ช่างสังเกต',
+        motive: 'ถูกคุณอคินฮุบหุ้นและสิทธิ์โบราณวัตถุ'
+      },
+      {
+        id: 'lalin', name: 'ลลิน', room: 'r202', roomLabel: 'ห้อง 202',
+        roleTitle: 'ภรรยาสาว', avatar: '💃', color: '#f472b6',
+        personality: 'ฉลาด พูดจาหว่านล้อมเก่ง',
+        motive: 'กำลังจะถูกตัดชื่อออกจากพินัยกรรม'
+      },
+      {
+        id: 'mark', name: 'เชฟมาร์ค', room: 'r101', roomLabel: 'ห้อง 101',
+        roleTitle: 'หัวหน้าเชฟ', avatar: '👨‍🍳', color: '#fb923c',
+        personality: 'ใจร้อน รู้ทางลับและห้องครัวดี',
+        motive: 'ถูกผู้ตายขู่แฉอดีตอันดำมืด'
+      },
+      {
+        id: 'proud', name: 'พราว', room: 'r203', roomLabel: 'ห้อง 203',
+        roleTitle: 'นักข่าวสืบสวน', avatar: '🕵️‍♀️', color: '#a78bfa',
+        personality: 'หาเบาะแสเก่ง',
+        motive: 'แอบมาขโมยแฟ้มคดีทุจริต'
+      },
+      {
+        id: 'kong', name: 'ก้อง', room: 'r102', roomLabel: 'ห้อง 102',
+        roleTitle: 'ผู้จัดการโรงแรม', avatar: '🤵', color: '#14b8a6',
+        personality: 'คุมระบบคีย์การ์ดและทางลับ',
+        motive: 'ยักยอกเงินโรงแรมและกำลังจะถูกจับได้'
+      },
+      {
+        id: 'thee', name: 'ธีร์', room: 'r204', roomLabel: 'ห้อง 204',
+        roleTitle: 'ทนายประจำตระกูล', avatar: '👨‍⚖️', color: '#f2cc65',
+        personality: 'แม่นเรื่องเวลาและข้อกฎหมาย',
+        motive: 'ปลอมแปลงเอกสารมรดก'
+      }
+    ];
+
+    const ROOMS = {
+      // Floor 1
+      lobby:   { id: 'lobby',   name: 'ล็อบบี้อนูบิส', floor: 1, desc: 'โถงต้อนรับประดับรูปปั้นอนูบิสขนาดยักษ์และลิฟต์หลัก', x: 240, y: 40, w: 320, h: 170 },
+      kitchen: { id: 'kitchen', name: 'ครัวฟาโรห์', floor: 1, desc: 'ห้องครัวหลวง เต็มไปด้วยเครื่องเทศหายากและตู้ไวน์โบราณ', x: 40, y: 40, w: 180, h: 170 },
+      power:   { id: 'power',   name: 'ห้องควบคุมพลังงาน', floor: 1, desc: 'ศูนย์ควบคุมไฟฟ้าและเซิร์ฟเวอร์คีย์การ์ดของวิหาร', x: 580, y: 40, w: 180, h: 170 },
+      r101:    { id: 'r101',    name: 'ห้อง 101 (เชฟมาร์ค)', floor: 1, desc: 'ห้องพักส่วนตัวของหัวหน้าเชฟ', x: 100, y: 250, w: 260, h: 160 },
+      r102:    { id: 'r102',    name: 'ห้อง 102 (ก้อง)', floor: 1, desc: 'ห้องพักและห้องทำงานของผู้จัดการโรงแรม', x: 440, y: 250, w: 260, h: 160 },
+
+      // Floor 2
+      hall2:   { id: 'hall2',   name: 'โถงสฟิงซ์ (ชั้น 2)', floor: 2, desc: 'ทางเดินหินอ่อนสลักอักษรเฮียโรกลิฟิกเชื่อมห้องพัก VIP', x: 240, y: 170, w: 320, h: 110 },
+      r201:    { id: 'r201',    name: 'ห้อง 201 (ดร.วิชญ์)', floor: 2, desc: 'ห้องพักนักโบราณคดี เต็มไปด้วยแผนที่ขุดค้นและเอกสารหุ้น', x: 40, y: 30, w: 220, h: 150 },
+      r202:    { id: 'r202',    name: 'ห้อง 202 (ลลิน)', floor: 2, desc: 'ห้องพักสุดหรูของภรรยาคุณอคิน มีกลิ่นกำยานจางๆ', x: 540, y: 30, w: 220, h: 150 },
+      r203:    { id: 'r203',    name: 'ห้อง 203 (พราว)', floor: 2, desc: 'ห้องพักนักข่าวสืบสวน มีกล้องและแฟ้มลับวางอยู่', x: 40, y: 270, w: 220, h: 150 },
+      r204:    { id: 'r204',    name: 'ห้อง 204 (ธีร์)', floor: 2, desc: 'ห้องพักทนายความ มีพินัยกรรมและเอกสารมรดก', x: 540, y: 270, w: 220, h: 150 },
+
+      // Floor 3
+      hall3:   { id: 'hall3',   name: 'โถงลิฟต์ชั้น 3', floor: 3, desc: 'ทางขึ้นสู่วิหารชั้นบนสุด ต้องแตะคีย์การ์ดปลดผนึก', x: 40, y: 130, w: 190, h: 200 },
+      r301:    { id: 'r301',    name: 'Penthouse 301 (วิหารสุริยุปราคา)', floor: 3, desc: 'ห้องพักส่วนตัวของคุณอคิน พบร่างผู้เสียชีวิตเวลา 23:30 น.', x: 260, y: 60, w: 320, h: 340, isCrimeScene: true },
+      balcony: { id: 'balcony', name: 'ระเบียงจันทรา', floor: 3, desc: 'ระเบียงหินทรายรับลมทะเลที่กำลังถูกพายุทรายและฝนกระหน่ำ', x: 610, y: 100, w: 150, h: 260 }
+    };
+
+    const WEAPONS = [
+      { id: 'dagger', name: 'มีดสั้นฟาโรห์ทองคำ', room: 'lobby', clueText: 'ตู้กระจกจัดแสดงที่ล็อบบี้อนูบิสถูกงัด และมีดสั้นฟาโรห์ทองคำหายไป 1 เล่ม' },
+      { id: 'venom',  name: 'ยาพิษงูเห่าไอยคุปต์', room: 'kitchen', clueText: 'พบขวดแก้วโบราณบรรจุคราบพิษงูเห่าซ่อนอยู่ในถังขยะหลังบาร์ครัวฟาโรห์' },
+      { id: 'anubis', name: 'รูปปั้นอนูบิสสัมฤทธิ์', room: 'hall2', clueText: 'แท่นวางรูปปั้นอนูบิสสัมฤทธิ์ที่โถงสฟิงซ์ว่างเปล่า และพบรอยขูดยาวไปทางลิฟต์' },
+      { id: 'linen',  name: 'เชือกผ้าลินินโบราณ', room: 'power', clueText: 'พบเศษเส้นใยผ้าลินินชุบน้ำมันตกอยู่ข้างตู้ควบคุมพลังงานอย่างมีพิรุธ' }
+    ];
+
+    const TIME_SLOTS = ['21:00', '21:30', '22:00', '22:30', '22:45', '23:00', '23:15', '23:30'];
+
+    /* =========================================================================
+       3. GAME STATE & TIMER
+       ========================================================================= */
+    let lobbyState = {
+      mode: 'single',
+      selectedCharId: 'proud',
+      rolePref: 'detective',
+      roomCode: 'ANUB42'
+    };
+
+    let gameState = null;
+    let phaseInterval = null;
+
+    let boardUI = {
+      stringMode: false,
+      firstCardId: null,
+      draggingCard: null,
+      dragOffsetX: 0,
+      dragOffsetY: 0
+    };
+
+    /* =========================================================================
+       4. INITIALIZATION & SAND PARTICLES
+       ========================================================================= */
+    function initSandParticles() {
+      const container = document.getElementById('sand-container');
+      let html = '';
+      for (let i = 0; i < 24; i++) {
+        const left = Math.random() * 100;
+        const dur = 10 + Math.random() * 14;
+        const delay = Math.random() * 12;
+        html += `<span class="sand-dust" style="left:${left}%; animation-duration:${dur}s; animation-delay:-${delay}s;"></span>`;
+      }
+      container.innerHTML = html;
+    }
+
+    function initLobby() {
+      initSandParticles();
+      renderCharacterGrid();
+      generateRoomCode();
+      AudioEngine.attemptAutoplay();
+    }
+
+    function switchLobbyMode(mode) {
+      lobbyState.mode = mode;
+      const btnS = document.getElementById('btn-mode-single');
+      const btnM = document.getElementById('btn-mode-multi');
+      const mPanel = document.getElementById('multiplayer-panel');
+
+      if (mode === 'single') {
+        btnS.className = 'flex-1 sm:flex-none px-5 py-2.5 rounded-xl font-semibold text-sm transition bg-gradient-to-r from-[#d4af37] to-[#b8860b] text-[#0b0907] shadow-lg';
+        btnM.className = 'flex-1 sm:flex-none px-5 py-2.5 rounded-xl font-semibold text-sm transition bg-[#14100c] text-[#cbbba0] hover:bg-[#241c14] border border-[#d4af37]/30';
+        mPanel.classList.add('hidden');
+      } else {
+        btnM.className = 'flex-1 sm:flex-none px-5 py-2.5 rounded-xl font-semibold text-sm transition bg-gradient-to-r from-[#d4af37] to-[#b8860b] text-[#0b0907] shadow-lg';
+        btnS.className = 'flex-1 sm:flex-none px-5 py-2.5 rounded-xl font-semibold text-sm transition bg-[#14100c] text-[#cbbba0] hover:bg-[#241c14] border border-[#d4af37]/30';
+        mPanel.classList.remove('hidden');
+      }
+    }
+
+    function generateRoomCode() {
+      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+      let code = '';
+      for (let i = 0; i < 6; i++) code += chars[Math.floor(Math.random() * chars.length)];
+      lobbyState.roomCode = code;
+      const el = document.getElementById('room-code-display');
+      if (el) el.textContent = code;
+    }
+
+    function copyRoomLink() {
+      const link = `${window.location.origin}${window.location.pathname}?room=${lobbyState.roomCode}`;
+      const temp = document.createElement('input');
+      temp.value = link;
+      document.body.appendChild(temp);
+      temp.select();
+      try {
+        document.execCommand('copy');
+        showToast(`คัดลอกลิงก์ห้อง ${lobbyState.roomCode} แล้ว!`, 'success');
+      } catch (e) {
+        showToast('ไม่สามารถคัดลอกอัตโนมัติได้', 'error');
+      }
+      document.body.removeChild(temp);
+    }
+
+    function joinRoomMock() {
+      const val = document.getElementById('join-room-input').value.trim().toUpperCase();
+      if (val.length < 4) {
+        showToast('กรุณากรอกรหัสห้องให้ครบถ้วน', 'error');
+        return;
+      }
+      lobbyState.roomCode = val;
+      document.getElementById('room-code-display').textContent = val;
+      showToast(`เชื่อมต่อห้อง ${val} สำเร็จ (AI เติมทีมอัตโนมัติ)`, 'success');
+    }
+
+    function renderCharacterGrid() {
+      const grid = document.getElementById('character-grid');
+      grid.innerHTML = CHARACTERS.map(c => {
+        const selected = c.id === lobbyState.selectedCharId;
+        return `
+          <div onclick="selectCharacter('${c.id}')" class="cartouche-card cursor-pointer p-4 ${selected ? 'selected' : ''}">
+            <div class="flex items-center gap-3 mb-2">
+              <div class="w-11 h-11 rounded-full flex items-center justify-center text-2xl bg-[#0b0907] border-2" style="border-color:${c.color}">
+                ${c.avatar}
+              </div>
+              <div>
+                <div class="font-bold text-sm text-[#f5ebd6] flex items-center gap-1.5">
+                  ${c.name}
+                  <span class="text-[10px] px-1.5 py-0.5 rounded bg-[#0b0907] text-[#f2cc65] border border-[#d4af37]/30">${c.roomLabel}</span>
+                </div>
+                <div class="text-xs text-[#a8987e]">${c.roleTitle}</div>
+              </div>
+            </div>
+            <div class="text-[11px] text-[#cbbba0]"><span class="text-[#d4af37]/80">บุคลิก:</span> ${c.personality}</div>
+            <div class="text-[11px] text-red-300/90 mt-1"><span class="text-[#d4af37]/80">แรงจูงใจ:</span> ${c.motive}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function selectCharacter(id) {
+      lobbyState.selectedCharId = id;
+      AudioEngine.pin();
+      renderCharacterGrid();
+    }
+
+    function selectRandomCharacter() {
+      const rand = CHARACTERS[Math.floor(Math.random() * CHARACTERS.length)];
+      selectCharacter(rand.id);
+    }
+
+    function selectRolePref(pref) {
+      lobbyState.rolePref = pref;
+      AudioEngine.pin();
+      document.querySelectorAll('.role-pref-btn').forEach(btn => {
+        const isSel = btn.dataset.role === pref;
+        if (isSel) {
+          btn.className = 'role-pref-btn px-3 py-2 rounded-xl text-xs font-semibold border border-[#f2cc65] bg-[#d4af37]/20 text-[#f2cc65]';
+        } else {
+          btn.className = 'role-pref-btn px-3 py-2 rounded-xl text-xs font-semibold border border-[#d4af37]/30 bg-[#14100c] text-[#cbbba0] hover:border-[#f2cc65]';
+        }
+      });
+    }
+
+    /* =========================================================================
+       5. PROCEDURAL MYSTERY GENERATOR & PHASE TIMER
+       ========================================================================= */
+    function startGame() {
+      // Respect user's BGM preference; if enabled and not running yet, start it now
+      if (AudioEngine.bgmEnabled && !AudioEngine.bgmRunning) AudioEngine.startBGM();
+      AudioEngine.setIntensity('normal');
+      AudioEngine.gong();
+
+      const playerCharId = lobbyState.selectedCharId;
+      const allIds = CHARACTERS.map(c => c.id);
+      const otherIds = allIds.filter(id => id !== playerCharId);
+
+      let killerId, detectiveId;
+      if (lobbyState.rolePref === 'killer') {
+        killerId = playerCharId;
+        detectiveId = otherIds[Math.floor(Math.random() * otherIds.length)];
+      } else if (lobbyState.rolePref === 'detective') {
+        detectiveId = playerCharId;
+        killerId = otherIds[Math.floor(Math.random() * otherIds.length)];
+      } else if (lobbyState.rolePref === 'innocent') {
+        const shuffled = [...otherIds].sort(() => Math.random() - 0.5);
+        killerId = shuffled[0];
+        detectiveId = shuffled[1];
+      } else {
+        const shuffled = [...allIds].sort(() => Math.random() - 0.5);
+        killerId = shuffled[0];
+        detectiveId = shuffled[1];
+      }
+
+      const playerRole = playerCharId === killerId ? 'killer' : (playerCharId === detectiveId ? 'detective' : 'innocent');
+      const weapon = WEAPONS[Math.floor(Math.random() * WEAPONS.length)];
+      const murderTime = ['22:45', '23:00', '23:15'][Math.floor(Math.random() * 3)];
+      const murderIdx = TIME_SLOTS.indexOf(murderTime);
+
+      const timeline = {};
+      const detailedLogs = [];
+      const commonRooms = ['lobby', 'kitchen', 'hall2', 'r201', 'r202', 'r203', 'r204', 'r101', 'r102'];
+
+      CHARACTERS.forEach(c => {
+        timeline[c.id] = [];
+        TIME_SLOTS.forEach((time, idx) => {
+          let room = c.room;
+          let realRoom = room;
+          let tampered = false;
+
+          if (c.id === killerId) {
+            if (idx === murderIdx - 1) {
+              room = weapon.room;
+              realRoom = weapon.room;
+            } else if (idx === murderIdx) {
+              realRoom = 'r301';
+              room = c.room; // Tampered to appear in own room
+              tampered = true;
+            } else if (idx === murderIdx + 1) {
+              room = 'balcony';
+              realRoom = 'balcony';
+            } else {
+              room = idx === 0 ? 'lobby' : commonRooms[Math.floor(Math.random() * commonRooms.length)];
+              realRoom = room;
+            }
+          } else {
+            if (idx === 0) room = 'lobby';
+            else if (idx === TIME_SLOTS.length - 1) room = 'hall3';
+            else {
+              const safeRooms = commonRooms.filter(r => r !== 'r301');
+              room = safeRooms[Math.floor(Math.random() * safeRooms.length)];
+            }
+            realRoom = room;
+          }
+
+          timeline[c.id].push({ time, room, realRoom, tampered, revealed: false });
+          detailedLogs.push({
+            id: `log-${c.id}-${idx}`,
+            time, charId: c.id, room, realRoom, tampered, revealed: false, round: 0
+          });
+        });
+      });
+
+      const killerObj = CHARACTERS.find(c => c.id === killerId);
+      const innocentPair = CHARACTERS.filter(c => c.id !== killerId).slice(0, 2);
+
+      const clues = [
+        {
+          id: 'clue-autopsy', room: 'r301',
+          title: 'ผลชันสูตรเบื้องต้นในวิหารสุริยุปราคา',
+          text: `คุณอคินเสียชีวิตในช่วงเวลา ${murderTime} น. จากการถูกทำร้ายด้วย "${weapon.name}"`,
+          found: false
+        },
+        {
+          id: 'clue-weapon', room: weapon.room,
+          title: `ร่องรอยอาวุธ (${weapon.name})`,
+          text: weapon.clueText,
+          found: false
+        },
+        {
+          id: 'clue-balcony', room: 'balcony',
+          title: 'รอยเท้าเปื้อนทรายที่ระเบียงจันทรา',
+          text: `พบรอยเท้าเดินออกจากวิหารสุริยุปราคาหลังเวลา ${murderTime} น. พร้อมเศษผ้าคล้ายชุดของ ${killerObj.name}`,
+          found: false
+        },
+        {
+          id: 'clue-server', room: 'power',
+          title: 'บันทึกปลดผนึกเซิร์ฟเวอร์คีย์การ์ด',
+          text: `พบการแอบแก้ไขข้อมูล Keycard Log ช่วงเวลา ${murderTime} น. เพื่อปกปิดการขึ้นชั้น 3`,
+          found: false
+        },
+        {
+          id: 'clue-alibi1', room: 'lobby',
+          title: 'ภาพกล้องวงจรปิดล็อบบี้อนูบิส',
+          text: `ยืนยันว่า ${innocentPair[0].name} นั่งอยู่ที่ล็อบบี้อนูบิสช่วงก่อนเกิดเหตุ ไม่ได้ขึ้นชั้น 3`,
+          found: false
+        },
+        {
+          id: 'clue-alibi2', room: 'hall2',
+          title: 'ใบเสร็จเครื่องดื่มโถงสฟิงซ์',
+          text: `พนักงานยืนยันว่า ${innocentPair[1].name} อยู่ในห้องพักชั้น 2 ตลอดช่วง ${murderTime} น.`,
+          found: false
+        },
+        {
+          id: 'clue-motive', room: killerObj.room,
+          title: 'จดหมายข่มขู่บนกระดาษปาปิรุส',
+          text: `พบเศษจดหมายลายมือคุณอคินขู่เรื่อง "${killerObj.motive}" อยู่ในห้องพักนี้`,
+          found: false
+        },
+        {
+          id: 'clue-hall3', room: 'hall3',
+          title: 'คีย์การ์ดทองคำสำรองตกอยู่',
+          text: `พบคีย์การ์ดปลดผนึกชั้น 3 ตกอยู่หน้าลิฟต์ มีรอยนิ้วมือเลือนลาง`,
+          found: false
+        }
+      ];
+
+      const positions = {};
+      CHARACTERS.forEach(c => {
+        positions[c.id] = c.id === playerCharId ? 'hall3' : ['lobby', 'hall2', 'hall3', 'kitchen', 'r201'][Math.floor(Math.random() * 5)];
+      });
+
+      gameState = {
+        round: 1,
+        maxRounds: 3,
+        phase: 'investigation',
+        timeLeft: 60,
+        playerCharId,
+        playerRole,
+        roleVisible: false,
+        killerId,
+        detectiveId,
+        weapon,
+        murderTime,
+        ap: 3,
+        maxAp: 3,
+        skillUsedThisRound: false,
+        wrongVotes: 0,
+        eliminatedIds: [],
+        positions,
+        selectedFloor: 3,
+        selectedRoomId: 'r301',
+        timeline,
+        detailedLogs,
+        highlightedCells: {},
+        clues,
+        questionedInRoom: {},
+        chatMessages: [],
+        boardCards: [],
+        boardStrings: [],
+        notepad: ''
+      };
+
+      CHARACTERS.forEach((c, i) => {
+        gameState.boardCards.push({
+          id: `card-char-${c.id}`,
+          type: 'suspect',
+          charId: c.id,
+          title: `${c.avatar} ${c.name}`,
+          subtitle: `${c.roleTitle} (${c.roomLabel})`,
+          body: `แรงจูงใจ: ${c.motive}`,
+          status: 'normal',
+          x: 30 + (i % 3) * 230,
+          y: 30 + Math.floor(i / 3) * 180
+        });
+      });
+
+      document.getElementById('lobby-screen').classList.add('hidden');
+      document.getElementById('game-screen').classList.remove('hidden');
+      document.getElementById('game-screen').classList.add('flex');
+
+      populateTimelineFilters();
+      populateInterrogateSelect();
+      updateHUD();
+      selectFloor(3);
+      renderTimeline();
+      renderEvidenceBoard();
+      renderChat();
+      renderVotingList();
+      switchTab('map');
+      startPhaseTimer(60);
+
+      const roleThai = playerRole === 'killer' ? '🔪 ฆาตกร (Killer)' : (playerRole === 'detective' ? '🔍 นักสืบ (Detective)' : '👤 แขกผู้บริสุทธิ์ (Innocent)');
+      const roleGoal = playerRole === 'killer'
+        ? 'เอาตัวรอดให้ครบ 3 รอบ หรือทำให้แขกโหวตผิดตัวครบ 2 ครั้ง ใช้พลังพิเศษปลอม Log หรือก่อกวนเพื่อเบี่ยงเบนความสงสัย!'
+        : (playerRole === 'detective'
+          ? 'คุณมีพลังพิเศษ "สแกนจับ Log ปลอม" เพื่อเปิดเผยบรรทัดที่ถูกฆาตกรแก้ไขใน Keycard Log!'
+          : 'สำรวจวิหาร เก็บเบาะแส เปรียบเทียบ Keycard Log และจับโกหกในลานพิพากษาเพื่อโหวตจับฆาตกร!');
+
+      openModal(
+        '𓂀 คดีฆาตกรรมวิหารไอยคุปต์เริ่มต้นขึ้นแล้ว',
+        `<p>คุณรับบทเป็น <strong class="text-[#f2cc65]">${CHARACTERS.find(c => c.id === playerCharId).name}</strong></p>
+         <div class="p-3.5 rounded-xl bg-[#0b0907] border border-[#d4af37]/60 my-2">
+           <div class="text-xs text-[#a8987e]">บทบาทลับของคุณ:</div>
+           <div class="text-lg font-bold text-[#f2cc65]">${roleThai}</div>
+           <p class="text-xs text-[#cbbba0] mt-1">${roleGoal}</p>
+         </div>
+         <p class="text-xs text-[#a8987e]">คำแนะนำ: คลิกที่ <strong>Penthouse 301 (วิหารสุริยุปราคา)</strong> บนผังชั้น 3 เพื่อตรวจจุดพบศพและหาเวลาลงมือ</p>`,
+        `<button onclick="closeModal()" class="px-5 py-2 rounded-xl bg-gradient-to-r from-[#f2cc65] to-[#d4af37] text-[#0b0907] font-bold text-sm">รับทราบ เริ่มสืบสวน!</button>`
+      );
+    }
+
+    function startPhaseTimer(seconds) {
+      if (phaseInterval) clearInterval(phaseInterval);
+      gameState.timeLeft = seconds;
+      updateTimerDisplay();
+
+      phaseInterval = setInterval(() => {
+        if (!gameState || gameState.phase === 'gameover' || gameState.phase === 'voting') {
+          clearInterval(phaseInterval);
+          return;
+        }
+        gameState.timeLeft--;
+        updateTimerDisplay();
+
+        if (gameState.timeLeft <= 15 && gameState.timeLeft > 0) {
+          AudioEngine.setIntensity('tense');
+          AudioEngine.tick();
+        }
+
+        if (gameState.timeLeft <= 0) {
+          clearInterval(phaseInterval);
+          if (gameState.phase === 'investigation') {
+            showToast('⏳ หมดเวลาสำรวจแล้ว! เข้าสู่ลานพิพากษา', 'info');
+            startDiscussionPhase();
+          } else if (gameState.phase === 'discussion') {
+            showToast('⏳ หมดเวลาประชุมแล้ว! เปิดตาชั่งอนูบิสโหวตจับกุม', 'info');
+            startVotingPhase();
+          }
+        }
+      }, 1000);
+    }
+
+    function updateTimerDisplay() {
+      const el = document.getElementById('hud-timer');
+      if (!el || !gameState) return;
+      const m = String(Math.floor(gameState.timeLeft / 60)).padStart(2, '0');
+      const s = String(gameState.timeLeft % 60).padStart(2, '0');
+      el.textContent = `${m}:${s}`;
+      el.className = gameState.timeLeft <= 15
+        ? 'font-mono text-xs font-bold text-red-400 animate-pulse'
+        : 'font-mono text-xs font-bold text-[#14b8a6]';
+    }
+
+    /* =========================================================================
+       6. HUD & NAVIGATION
+       ========================================================================= */
+    function updateHUD() {
+      if (!gameState) return;
+      document.getElementById('hud-round').textContent = `รอบ ${gameState.round}/${gameState.maxRounds}`;
+      const phaseNames = {
+        investigation: 'เฟส 1: สำรวจ',
+        discussion: 'เฟส 2: ประชุมสอบปากคำ',
+        voting: 'เฟส 3: โหวตจับกุม',
+        gameover: 'จบเกม'
+      };
+      document.getElementById('hud-phase').textContent = phaseNames[gameState.phase];
+      document.getElementById('hud-ap').textContent = `${gameState.ap}/${gameState.maxAp}`;
+      document.getElementById('hud-wrong-votes').textContent = `${gameState.wrongVotes}/2`;
+
+      const roleLabel = gameState.playerRole === 'killer' ? 'ฆาตกร 🔪' : (gameState.playerRole === 'detective' ? 'นักสืบ 🔍' : 'ผู้บริสุทธิ์ 👤');
+      document.getElementById('hud-role-text').textContent = gameState.roleVisible ? `บทบาท: ${roleLabel}` : 'บทบาท: ซ่อน';
+
+      document.getElementById('badge-clue-count').textContent = gameState.clues.filter(c => c.found).length;
+
+      const phaseAlert = document.getElementById('badge-phase-alert');
+      if (gameState.phase === 'discussion' || gameState.phase === 'voting') phaseAlert.classList.remove('hidden');
+      else phaseAlert.classList.add('hidden');
+
+      updateRoleSkillPanel();
+    }
+
+    function toggleRoleVisibility() {
+      gameState.roleVisible = !gameState.roleVisible;
+      AudioEngine.pin();
+      updateHUD();
+    }
+
+    function switchTab(tabName) {
+      document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+      document.getElementById(`tab-${tabName}`).classList.remove('hidden');
+
+      document.querySelectorAll('.nav-tab-btn').forEach(btn => {
+        btn.className = 'nav-tab-btn px-4 py-2.5 text-xs sm:text-sm font-semibold rounded-t-xl border-b-2 border-transparent text-[#a8987e] hover:text-[#f5ebd6] whitespace-nowrap';
+      });
+      document.getElementById(`tab-btn-${tabName}`).className =
+        'nav-tab-btn px-4 py-2.5 text-xs sm:text-sm font-semibold rounded-t-xl border-b-2 border-[#f2cc65] text-[#f2cc65] bg-[#1c1610] whitespace-nowrap';
+
+      if (tabName === 'board') renderBoardStrings();
+    }
+
+    /* =========================================================================
+       7. TAB 1: INTERACTIVE EGYPTIAN SVG FLOOR MAP
+       ========================================================================= */
+    function selectFloor(floorNum) {
+      gameState.selectedFloor = floorNum;
+      document.querySelectorAll('.floor-btn').forEach(b => {
+        b.className = 'floor-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#1c1610] text-[#cbbba0] hover:bg-[#2a2016]';
+      });
+      document.getElementById(`floor-btn-${floorNum}`).className = 'floor-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#d4af37] text-[#0b0907]';
+      renderFloorMap();
+    }
+
+    function renderFloorMap() {
+      const svg = document.getElementById('hotel-svg');
+      const floorRooms = Object.values(ROOMS).filter(r => r.floor === gameState.selectedFloor);
+      const playerRoom = gameState.positions[gameState.playerCharId];
+
+      let html = `
+        <defs>
+          <pattern id="egypt-grid" width="40" height="40" patternUnits="userSpaceOnUse">
+            <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(212,175,55,0.08)" stroke-width="1"/>
+          </pattern>
+        </defs>
+        <rect width="800" height="460" fill="url(#egypt-grid)" />
+        <text x="20" y="26" fill="#a8987e" font-size="12" font-weight="bold" letter-spacing="2">FLOOR ${gameState.selectedFloor} — THE GRAND ECLIPSE TEMPLE</text>
+      `;
+
+      floorRooms.forEach(room => {
+        const isPlayerHere = room.id === playerRoom;
+        const isSelected = room.id === gameState.selectedRoomId;
+        const hasUnfoundClue = gameState.clues.some(c => c.room === room.id && !c.found);
+        const occupants = CHARACTERS.filter(c => !gameState.eliminatedIds.includes(c.id) && gameState.positions[c.id] === room.id);
+
+        html += `
+          <g class="svg-room ${isPlayerHere ? 'active-room' : ''} ${room.isCrimeScene ? 'crime-scene' : ''}" onclick="selectRoom('${room.id}')">
+            <rect class="room-rect" x="${room.x}" y="${room.y}" width="${room.w}" height="${room.h}" rx="12"
+              fill="${isSelected ? '#261d14' : '#16110c'}"
+              stroke="${isSelected ? '#f2cc65' : 'rgba(212,175,55,0.35)'}" stroke-width="${isSelected ? 2.5 : 1.5}" />
+            <text x="${room.x + 14}" y="${room.y + 26}" fill="#f5ebd6" font-size="13" font-weight="700">${room.name}</text>
+            ${room.isCrimeScene ? `<text x="${room.x + 14}" y="${room.y + 46}" fill="#f87171" font-size="11">⚠️ จุดพบศพคุณอคิน</text>` : ''}
+            ${hasUnfoundClue ? `<text x="${room.x + room.w - 32}" y="${room.y + 30}" fill="#f2cc65" font-size="18" class="animate-pulse-gold">𓂀</text>` : ''}
+            ${occupants.map((occ, idx) => `
+              <g transform="translate(${room.x + 16 + (idx * 40)}, ${room.y + room.h - 42})">
+                <circle cx="15" cy="15" r="15" fill="#0b0907" stroke="${occ.id === gameState.playerCharId ? '#f2cc65' : occ.color}" stroke-width="2" />
+                <text x="15" y="21" text-anchor="middle" font-size="15">${occ.avatar}</text>
+              </g>
+            `).join('')}
+          </g>
+        `;
+      });
+
+      svg.innerHTML = html;
+      renderSelectedRoomPanel();
+    }
+
+    function selectRoom(roomId) {
+      gameState.selectedRoomId = roomId;
+      AudioEngine.pin();
+      renderFloorMap();
+    }
+
+    function renderSelectedRoomPanel() {
+      const playerRoom = ROOMS[gameState.positions[gameState.playerCharId]];
+      const selRoom = ROOMS[gameState.selectedRoomId];
+      const playerChar = CHARACTERS.find(c => c.id === gameState.playerCharId);
+
+      document.getElementById('panel-current-room').textContent = `${playerRoom.name} (ชั้น ${playerRoom.floor})`;
+      document.getElementById('panel-player-badge').textContent = `${playerChar.avatar} ${playerChar.name}`;
+
+      document.getElementById('sel-room-name').textContent = selRoom.name;
+      document.getElementById('sel-room-floor').textContent = `ชั้น ${selRoom.floor}`;
+      document.getElementById('sel-room-desc').textContent = selRoom.desc;
+
+      const occupants = CHARACTERS.filter(c => !gameState.eliminatedIds.includes(c.id) && gameState.positions[c.id] === selRoom.id);
+      const occDiv = document.getElementById('sel-room-occupants');
+      occDiv.innerHTML = occupants.length
+        ? occupants.map(o => `<span class="text-[11px] px-2 py-0.5 rounded-full bg-[#1c1610] border border-[#d4af37]/35">${o.avatar} ${o.name}${o.id === gameState.playerCharId ? ' (คุณ)' : ''}</span>`).join('')
+        : `<span class="text-[11px] text-[#7a6d58]">ไม่มีใครอยู่ในห้องนี้</span>`;
+
+      const actDiv = document.getElementById('sel-room-actions');
+      if (gameState.phase !== 'investigation') {
+        actDiv.innerHTML = `<div class="text-xs text-[#f2cc65] bg-[#d4af37]/10 p-2 rounded-lg border border-[#d4af37]/30">ขณะนี้ไม่ได้อยู่ในเฟสสำรวจ กรุณาไปที่แท็บประชุมและโหวต</div>`;
+        return;
+      }
+
+      let btns = '';
+      if (selRoom.id !== playerRoom.id) {
+        btns += `
+          <button onclick="moveToRoom('${selRoom.id}')" class="w-full py-2 rounded-lg bg-gradient-to-r from-[#f2cc65] to-[#d4af37] hover:brightness-110 text-[#0b0907] font-bold text-xs transition">
+            🚶 เดินไปยังห้องนี้ (ใช้ 1 AP)
+          </button>
+        `;
+      } else {
+        const hasClue = gameState.clues.some(c => c.room === selRoom.id && !c.found);
+        btns += `
+          <button onclick="searchCurrentRoom()" class="w-full py-2 rounded-lg ${hasClue ? 'bg-[#14b8a6] hover:bg-teal-400 text-[#0b0907]' : 'bg-[#2a2016] text-[#a8987e]'} font-bold text-xs transition">
+            🔍 ค้นหาเบาะแสในห้องนี้ (ใช้ 1 AP)
+          </button>
+        `;
+        const othersHere = occupants.filter(o => o.id !== gameState.playerCharId);
+        othersHere.forEach(o => {
+          const alreadyAsked = gameState.questionedInRoom[`${gameState.round}-${selRoom.id}-${o.id}`];
+          btns += `
+            <button onclick="quickQuestionInRoom('${o.id}')" ${alreadyAsked ? 'disabled' : ''} class="w-full py-2 rounded-lg ${alreadyAsked ? 'bg-[#1c1610] text-[#7a6d58] cursor-not-allowed' : 'bg-[#1c1610] hover:bg-[#2a2016] text-[#f2cc65] border border-[#d4af37]/40'} font-semibold text-xs transition">
+              💬 ซักถาม ${o.name} ${alreadyAsked ? '(ถามแล้ว)' : '(ฟรี)'}
+            </button>
+          `;
+        });
+      }
+      actDiv.innerHTML = btns;
+    }
+
+    function moveToRoom(roomId) {
+      if (gameState.phase !== 'investigation') return;
+      if (gameState.ap <= 0) {
+        showToast('AP หมดแล้ว! กรุณาลั่นฆ้องเข้าห้องประชุม', 'error');
+        return;
+      }
+      gameState.ap--;
+      gameState.positions[gameState.playerCharId] = roomId;
+      AudioEngine.door();
+
+      const nowTime = `รอบ ${gameState.round} (AP ${3 - gameState.ap})`;
+      gameState.detailedLogs.push({
+        id: `log-move-${Date.now()}`,
+        time: nowTime, charId: gameState.playerCharId, room: roomId, realRoom: roomId,
+        tampered: false, revealed: false, round: gameState.round
+      });
+
+      showToast(`ปลดผนึกเดินเข้า ${ROOMS[roomId].name} แล้ว`, 'info');
+      updateHUD();
+      renderFloorMap();
+      renderTimeline();
+    }
+
+    function searchCurrentRoom() {
+      if (gameState.phase !== 'investigation') return;
+      if (gameState.ap <= 0) {
+        showToast('AP หมดแล้ว! กรุณาเข้าสู่เฟสประชุม', 'error');
+        return;
+      }
+      const roomId = gameState.positions[gameState.playerCharId];
+      gameState.ap--;
+      const clue = gameState.clues.find(c => c.room === roomId && !c.found);
+
+      if (clue) {
+        clue.found = true;
+        AudioEngine.clue();
+        addCardToBoard({
+          id: `card-${clue.id}`,
+          type: 'clue',
+          title: `𓂀 ${clue.title}`,
+          subtitle: `พบที่: ${ROOMS[roomId].name}`,
+          body: clue.text,
+          status: 'clue'
+        });
+        openModal(
+          `𓂀 ค้นพบเบาะแสใหม่!`,
+          `<div class="p-3.5 rounded-xl bg-[#0b0907] border border-[#f2cc65]/60">
+             <div class="font-bold text-[#f2cc65] text-base mb-1">${clue.title}</div>
+             <p class="text-[#f5ebd6] text-sm">${clue.text}</p>
+           </div>
+           <p class="text-xs text-[#14b8a6]">✓ จารึกการ์ดเบาะแสลงบนกระดานศิลาสืบสวนอัตโนมัติแล้ว</p>`,
+          `<button onclick="closeModal()" class="px-4 py-2 rounded-lg bg-[#d4af37] text-[#0b0907] font-bold text-xs">ตกลง</button>`
+        );
+      } else {
+        AudioEngine.pin();
+        showToast('ไม่พบเบาะแสเพิ่มเติมในห้องนี้', 'info');
+      }
+
+      updateHUD();
+      renderFloorMap();
+    }
+
+    function quickQuestionInRoom(targetId) {
+      const roomId = gameState.positions[gameState.playerCharId];
+      gameState.questionedInRoom[`${gameState.round}-${roomId}-${targetId}`] = true;
+      const target = CHARACTERS.find(c => c.id === targetId);
+      const isKiller = targetId === gameState.killerId;
+
+      let reply = isKiller
+        ? `"ฉันแค่เดินมาดูความเรียบร้อยแถว ${ROOMS[roomId].name} เอง ตอนเกิดเหตุฉันอยู่ในห้องพักตัวเองตลอดนะ!"`
+        : `"ตอน ${gameState.murderTime} น. ฉันอยู่ที่ ${ROOMS[gameState.timeline[targetId].find(t => t.time === gameState.murderTime).room].name} จริงๆ เช็กคีย์การ์ดได้เลย!"`;
+
+      AudioEngine.pin();
+      addChatMessage(targetId, reply);
+      openModal(
+        `💬 คำให้การจาก ${target.avatar} ${target.name}`,
+        `<p class="italic text-[#f5ebd6]">${reply}</p>
+         <p class="text-xs text-[#a8987e] mt-2">บันทึกคำให้การนี้ลงในลานพิพากษาแล้ว</p>`,
+        `<button onclick="closeModal()" class="px-4 py-2 rounded-lg bg-[#d4af37] text-[#0b0907] font-bold text-xs">ปิด</button>`
+      );
+      renderSelectedRoomPanel();
+    }
+
+    /* =========================================================================
+       8. ROLE SPECIAL SKILLS
+       ========================================================================= */
+    function updateRoleSkillPanel() {
+      const badge = document.getElementById('skill-status-badge');
+      const desc = document.getElementById('skill-desc');
+      const btns = document.getElementById('skill-buttons');
+
+      if (gameState.skillUsedThisRound) {
+        badge.textContent = 'ใช้ไปแล้วในรอบนี้';
+        badge.className = 'text-[10px] px-2 py-0.5 rounded bg-[#1c1610] text-[#7a6d58]';
+      } else {
+        badge.textContent = 'พร้อมใช้ (1/รอบ)';
+        badge.className = 'text-[10px] px-2 py-0.5 rounded bg-[#14b8a6]/20 text-[#14b8a6]';
+      }
+
+      const disabledAttr = (gameState.skillUsedThisRound || gameState.phase !== 'investigation') ? 'disabled' : '';
+      const btnStyle = disabledAttr
+        ? 'w-full py-2 rounded-lg bg-[#1c1610] text-[#7a6d58] text-xs font-semibold cursor-not-allowed'
+        : 'w-full py-2 rounded-lg bg-[#14b8a6]/20 hover:bg-[#14b8a6]/30 text-[#14b8a6] border border-[#14b8a6]/50 text-xs font-bold transition';
+
+      if (gameState.playerRole === 'detective') {
+        desc.textContent = 'นักสืบ: ใช้ดวงตาแห่งฮอรัสสแกนเซิร์ฟเวอร์เพื่อเปิดโปง Keycard Log ที่ถูกปลอมแปลง!';
+        btns.innerHTML = `<button onclick="useDetectiveSkill()" ${disabledAttr} class="${btnStyle}">🔎 สแกนจับ Keycard Log ปลอม</button>`;
+      } else if (gameState.playerRole === 'killer') {
+        desc.textContent = 'ฆาตกร: ใช้คำสาปดับไฟชั่วคราว (Blackout) หรือวางหลักฐานปลอมใส่ร้ายคนอื่น';
+        btns.innerHTML = `
+          <button onclick="useKillerSkill('blackout')" ${disabledAttr} class="${btnStyle}">⚡ ดับไฟทั้งวิหาร (Blackout)</button>
+          <button onclick="useKillerSkill('plant')" ${disabledAttr} class="${btnStyle}">🧪 วางหลักฐานปลอมในห้องนี้</button>
+        `;
+      } else {
+        desc.textContent = 'แขกผู้บริสุทธิ์: ประกาศยืนยัน Alibi ของตนเองในลานพิพากษา';
+        btns.innerHTML = `<button onclick="useInnocentSkill()" ${disabledAttr} class="${btnStyle}">🛡️ ประกาศยืนยันความบริสุทธิ์</button>`;
+      }
+    }
+
+    function useDetectiveSkill() {
+      if (gameState.skillUsedThisRound) return;
+      gameState.skillUsedThisRound = true;
+      AudioEngine.clue();
+
+      let foundTampered = null;
+      Object.keys(gameState.timeline).forEach(cid => {
+        gameState.timeline[cid].forEach(slot => {
+          if (slot.tampered && !slot.revealed) {
+            slot.revealed = true;
+            foundTampered = { charId: cid, slot };
+          }
+        });
+      });
+      gameState.detailedLogs.forEach(l => { if (l.tampered) l.revealed = true; });
+
+      if (foundTampered) {
+        const suspect = CHARACTERS.find(c => c.id === foundTampered.charId);
+        showToast(`ตรวจพบ Log ปลอมของ ${suspect.name} เวลา ${foundTampered.slot.time} น.!`, 'success');
+        addCardToBoard({
+          id: `card-tampered-${Date.now()}`,
+          type: 'clue',
+          title: '🚨 ตรวจพบ Keycard Log ปลอม!',
+          subtitle: `ผู้ต้องสงสัย: ${suspect.name}`,
+          body: `เวลา ${foundTampered.slot.time} น. ระบบถูกแก้ไขให้แสดงว่าอยู่ ${ROOMS[foundTampered.slot.room].name} แต่ความจริงแตะการ์ดเข้า ${ROOMS[foundTampered.slot.realRoom].name}!`,
+          status: 'clue'
+        });
+      } else {
+        showToast('ไม่พบ Log ที่ถูกปลอมเพิ่มเติมในระบบ', 'info');
+      }
+      updateHUD();
+      renderTimeline();
+    }
+
+    function useKillerSkill(type) {
+      if (gameState.skillUsedThisRound) return;
+      gameState.skillUsedThisRound = true;
+      AudioEngine.gong();
+      if (type === 'blackout') {
+        addChatMessage(null, '⚡ เกิดเหตุไฟฟ้าดับทั่ววิหาร! ระบบกล้องวงจรปิดขัดข้องชั่วขณะ');
+        showToast('เปิดใช้งาน Blackout สำเร็จ!', 'success');
+      } else {
+        const innocent = CHARACTERS.find(c => c.id !== gameState.killerId && !gameState.eliminatedIds.includes(c.id));
+        addChatMessage(null, `🧪 มีคนแอบวางหลักฐานเท็จที่ดูเหมือนเกี่ยวข้องกับ ${innocent.name}`);
+        showToast(`วางหลักฐานปลอมใส่ร้าย ${innocent.name} สำเร็จ`, 'success');
+      }
+      updateHUD();
+    }
+
+    function useInnocentSkill() {
+      if (gameState.skillUsedThisRound) return;
+      gameState.skillUsedThisRound = true;
+      AudioEngine.keycard();
+      const me = CHARACTERS.find(c => c.id === gameState.playerCharId);
+      addChatMessage(gameState.playerCharId, `ฉันขอยืนยันความบริสุทธิ์! ทุกคนตรวจสอบ Keycard Log ของฉัน (${me.name}) ในช่วงเวลาเกิดเหตุได้เลย`);
+      showToast('ประกาศยืนยัน Alibi ในลานพิพากษาแล้ว', 'success');
+      updateHUD();
+    }
+
+    /* =========================================================================
+       9. TAB 2: TIMELINE & KEYCARD LOG
+       ========================================================================= */
+    function populateTimelineFilters() {
+      const sel = document.getElementById('filter-char');
+      sel.innerHTML = `<option value="all">ผู้เข้าพักทั้งหมด</option>` +
+        CHARACTERS.map(c => `<option value="${c.id}">${c.avatar} ${c.name}</option>`).join('');
+    }
+
+    function renderTimeline() {
+      const charFilter = document.getElementById('filter-char').value;
+      const floorFilter = document.getElementById('filter-floor').value;
+
+      const tbody = document.getElementById('timeline-table-body');
+      const filteredChars = CHARACTERS.filter(c => charFilter === 'all' || c.id === charFilter);
+
+      tbody.innerHTML = filteredChars.map(c => {
+        const isElim = gameState.eliminatedIds.includes(c.id);
+        const slots = gameState.timeline[c.id];
+        return `
+          <tr class="${isElim ? 'opacity-40 line-through' : 'hover:bg-[#241c14]/60'}">
+            <td class="p-3 font-semibold sticky left-0 bg-[#1c1610] border-r border-[#d4af37]/25 z-10">
+              <div class="flex items-center gap-2">
+                <span>${c.avatar}</span>
+                <span>${c.name}</span>
+              </div>
+            </td>
+            ${slots.map((slot, idx) => {
+              const displayRoomId = slot.revealed ? slot.realRoom : slot.room;
+              const rObj = ROOMS[displayRoomId];
+              const matchesFloor = floorFilter === 'all' || String(rObj.floor) === floorFilter;
+              const cellKey = `${c.id}-${idx}`;
+              const hl = gameState.highlightedCells[cellKey];
+              let bgClass = 'bg-[#14100c]/50 text-[#cbbba0]';
+              if (slot.revealed) bgClass = 'bg-[#991b1b]/70 text-red-100 border border-red-400 font-bold';
+              else if (hl === 'gold') bgClass = 'bg-[#d4af37]/30 text-[#f2cc65] border border-[#f2cc65]';
+              else if (hl === 'red') bgClass = 'bg-[#991b1b]/45 text-red-200 border border-red-500';
+              else if (rObj.floor === 3) bgClass = 'bg-[#991b1b]/25 text-red-300';
+
+              return `
+                <td onclick="toggleTimelineCell('${cellKey}')" class="p-2 text-center cursor-pointer border border-[#d4af37]/15 transition ${bgClass} ${matchesFloor ? '' : 'opacity-20'}">
+                  <div class="truncate max-w-[92px] mx-auto" title="${rObj.name}">${rObj.name.split(' ')[0]}</div>
+                  ${slot.revealed ? '<div class="text-[9px] text-red-200">⚠️ ถูกปลอม!</div>' : ''}
+                </td>
+              `;
+            }).join('')}
+          </tr>
+        `;
+      }).join('');
+
+      const list = document.getElementById('detailed-log-list');
+      const filteredLogs = gameState.detailedLogs.filter(l => {
+        const rObj = ROOMS[l.revealed ? l.realRoom : l.room];
+        return (charFilter === 'all' || l.charId === charFilter) && (floorFilter === 'all' || String(rObj.floor) === floorFilter);
+      });
+
+      list.innerHTML = filteredLogs.slice().reverse().map(l => {
+        const c = CHARACTERS.find(ch => ch.id === l.charId);
+        const rObj = ROOMS[l.revealed ? l.realRoom : l.room];
+        return `
+          <div class="flex items-center justify-between text-xs p-2 rounded-lg ${l.revealed ? 'bg-[#991b1b]/45 border border-red-500/70' : 'bg-[#1c1610]/80 border border-[#d4af37]/20'}">
+            <div class="flex items-center gap-2">
+              <span class="font-mono text-[#f2cc65] font-semibold">[${l.time}]</span>
+              <span>${c.avatar} <strong>${c.name}</strong></span>
+              <span class="text-[#a8987e]">แตะคีย์การ์ดเข้า</span>
+              <span class="font-semibold ${rObj.floor === 3 ? 'text-red-300' : 'text-[#f5ebd6]'}">${rObj.name}</span>
+            </div>
+            ${l.revealed ? '<span class="text-[10px] px-1.5 py-0.5 rounded bg-red-700 text-white font-bold">ถูกปลอมแปลง</span>' : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function toggleTimelineCell(cellKey) {
+      const cur = gameState.highlightedCells[cellKey];
+      if (!cur) gameState.highlightedCells[cellKey] = 'gold';
+      else if (cur === 'gold') gameState.highlightedCells[cellKey] = 'red';
+      else delete gameState.highlightedCells[cellKey];
+      AudioEngine.pin();
+      renderTimeline();
+    }
+
+    function clearTimelineHighlights() {
+      gameState.highlightedCells = {};
+      renderTimeline();
+    }
+
+    /* =========================================================================
+       10. TAB 3: EVIDENCE BOARD (DRAG & DROP + RED STRINGS + LOCALSTORAGE)
+       ========================================================================= */
+    function addCardToBoard(cardData) {
+      if (gameState.boardCards.some(c => c.id === cardData.id)) return;
+      const idx = gameState.boardCards.length;
+      gameState.boardCards.push({
+        ...cardData,
+        x: 40 + (idx % 4) * 230,
+        y: 380 + Math.floor((idx - 6) / 4) * 160
+      });
+      renderEvidenceBoard();
+      saveBoardState();
+    }
+
+    function renderEvidenceBoard() {
+      const layer = document.getElementById('board-cards-layer');
+      layer.innerHTML = gameState.boardCards.map(card => {
+        let borderClass = 'border-[#d4af37]/40';
+        if (card.type === 'clue' || card.type === 'testimony') borderClass = 'border-[#f2cc65]';
+        if (card.status === 'suspect') borderClass = 'border-red-500 ring-1 ring-red-500/50';
+        if (card.status === 'cleared') borderClass = 'border-[#14b8a6] ring-1 ring-[#14b8a6]/50';
+
+        const isStringSel = boardUI.firstCardId === card.id;
+
+        return `
+          <div id="${card.id}"
+            style="left:${card.x}px; top:${card.y}px; width: 210px;"
+            onmousedown="onCardPointerDown(event, '${card.id}')"
+            ontouchstart="onCardPointerDown(event, '${card.id}')"
+            onclick="onCardClick(event, '${card.id}')"
+            class="board-card ${isStringSel ? 'string-selected' : ''} bg-[#1c1610]/95 border-2 ${borderClass} rounded-xl p-3 shadow-xl cursor-grab">
+            <div class="w-3 h-3 rounded-full bg-red-600 border border-[#f2cc65] shadow mx-auto -mt-4 mb-1.5"></div>
+            <div class="font-bold text-xs text-[#f5ebd6] leading-snug">${card.title}</div>
+            <div class="text-[10px] text-[#f2cc65] mb-1.5">${card.subtitle || ''}</div>
+            <p class="text-[11px] text-[#cbbba0] leading-relaxed">${card.body}</p>
+            ${card.type === 'suspect' ? `
+              <div class="flex items-center gap-1 mt-2.5 pt-2 border-t border-[#d4af37]/20">
+                <button onclick="setCardStatus(event, '${card.id}', 'normal')" class="flex-1 text-[10px] py-1 rounded bg-[#14100c] hover:bg-[#2a2016] text-[#cbbba0]">ปกติ</button>
+                <button onclick="setCardStatus(event, '${card.id}', 'suspect')" class="flex-1 text-[10px] py-1 rounded bg-[#991b1b]/60 hover:bg-[#991b1b] text-red-100">น่าสงสัย</button>
+                <button onclick="setCardStatus(event, '${card.id}', 'cleared')" class="flex-1 text-[10px] py-1 rounded bg-[#14b8a6]/25 hover:bg-[#14b8a6]/40 text-[#14b8a6]">พ้นผิด</button>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('board-notepad').value = gameState.notepad || '';
+      renderBoardStrings();
+    }
+
+    function setCardStatus(e, cardId, status) {
+      e.stopPropagation();
+      const card = gameState.boardCards.find(c => c.id === cardId);
+      if (card) {
+        card.status = status;
+        AudioEngine.pin();
+        renderEvidenceBoard();
+        saveBoardState();
+      }
+    }
+
+    function toggleStringMode() {
+      boardUI.stringMode = !boardUI.stringMode;
+      boardUI.firstCardId = null;
+      const btn = document.getElementById('btn-string-mode');
+      if (boardUI.stringMode) {
+        btn.textContent = '🧵 โหมดลากเชือกแดง: เปิด (คลิก 2 การ์ด)';
+        btn.className = 'px-3.5 py-2 rounded-xl text-xs font-bold border border-red-500 bg-[#991b1b]/70 text-red-100 shadow-lg transition';
+      } else {
+        btn.textContent = '🧵 โหมดลากเชือกแดง: ปิด';
+        btn.className = 'px-3.5 py-2 rounded-xl text-xs font-bold border border-[#d4af37]/40 bg-[#14100c] text-[#f5ebd6] hover:border-red-500 transition';
+      }
+      renderEvidenceBoard();
+    }
+
+    function onCardClick(e, cardId) {
+      if (!boardUI.stringMode) return;
+      e.stopPropagation();
+      if (!boardUI.firstCardId) {
+        boardUI.firstCardId = cardId;
+        AudioEngine.pin();
+        renderEvidenceBoard();
+      } else if (boardUI.firstCardId === cardId) {
+        boardUI.firstCardId = null;
+        renderEvidenceBoard();
+      } else {
+        const exists = gameState.boardStrings.some(s =>
+          (s.from === boardUI.firstCardId && s.to === cardId) ||
+          (s.from === cardId && s.to === boardUI.firstCardId)
+        );
+        if (!exists) {
+          gameState.boardStrings.push({ id: `str-${Date.now()}`, from: boardUI.firstCardId, to: cardId });
+          AudioEngine.pin();
+          saveBoardState();
+        }
+        boardUI.firstCardId = null;
+        renderEvidenceBoard();
+      }
+    }
+
+    function renderBoardStrings() {
+      const svg = document.getElementById('board-strings-svg');
+      if (!svg || !gameState) return;
+      svg.innerHTML = gameState.boardStrings.map(s => {
+        const c1 = gameState.boardCards.find(c => c.id === s.from);
+        const c2 = gameState.boardCards.find(c => c.id === s.to);
+        if (!c1 || !c2) return '';
+        return `
+          <line x1="${c1.x + 105}" y1="${c1.y + 6}" x2="${c2.x + 105}" y2="${c2.y + 6}"
+            stroke="#dc2626" stroke-width="3" stroke-linecap="round"
+            style="pointer-events: auto;"
+            class="red-string-line"
+            onclick="removeBoardString('${s.id}')" />
+        `;
+      }).join('');
+    }
+
+    function removeBoardString(strId) {
+      gameState.boardStrings = gameState.boardStrings.filter(s => s.id !== strId);
+      AudioEngine.pin();
+      renderBoardStrings();
+      saveBoardState();
+      showToast('ลบเส้นเชื่อมโยงแล้ว', 'info');
+    }
+
+    function onCardPointerDown(e, cardId) {
+      if (boardUI.stringMode || e.target.tagName === 'BUTTON') return;
+      const card = gameState.boardCards.find(c => c.id === cardId);
+      if (!card) return;
+
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      const innerRect = document.getElementById('board-inner').getBoundingClientRect();
+
+      boardUI.draggingCard = card;
+      boardUI.dragOffsetX = clientX - innerRect.left - card.x;
+      boardUI.dragOffsetY = clientY - innerRect.top - card.y;
+      document.getElementById(cardId).classList.add('dragging');
+    }
+
+    window.addEventListener('mousemove', onBoardPointerMove);
+    window.addEventListener('touchmove', onBoardPointerMove, { passive: false });
+    window.addEventListener('mouseup', onBoardPointerUp);
+    window.addEventListener('touchend', onBoardPointerUp);
+
+    function onBoardPointerMove(e) {
+      if (!boardUI.draggingCard) return;
+      if (e.cancelable) e.preventDefault();
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      const innerRect = document.getElementById('board-inner').getBoundingClientRect();
+
+      const newX = Math.max(10, Math.min(880, clientX - innerRect.left - boardUI.dragOffsetX));
+      const newY = Math.max(10, Math.min(620, clientY - innerRect.top - boardUI.dragOffsetY));
+
+      boardUI.draggingCard.x = newX;
+      boardUI.draggingCard.y = newY;
+
+      const el = document.getElementById(boardUI.draggingCard.id);
+      if (el) {
+        el.style.left = `${newX}px`;
+        el.style.top = `${newY}px`;
+      }
+      renderBoardStrings();
+    }
+
+    function onBoardPointerUp() {
+      if (!boardUI.draggingCard) return;
+      const el = document.getElementById(boardUI.draggingCard.id);
+      if (el) el.classList.remove('dragging');
+      boardUI.draggingCard = null;
+      saveBoardState();
+    }
+
+    function autoArrangeBoard() {
+      gameState.boardCards.forEach((c, i) => {
+        c.x = 30 + (i % 4) * 235;
+        c.y = 30 + Math.floor(i / 4) * 185;
+      });
+      renderEvidenceBoard();
+      saveBoardState();
+    }
+
+    function resetEvidenceBoard() {
+      gameState.boardStrings = [];
+      gameState.notepad = '';
+      gameState.boardCards.forEach(c => { if (c.type === 'suspect') c.status = 'normal'; });
+      autoArrangeBoard();
+      showToast('รีเซ็ตกระดานศิลาสืบสวนแล้ว', 'info');
+    }
+
+    function saveBoardState() {
+      if (!gameState) return;
+      gameState.notepad = document.getElementById('board-notepad').value;
+      try {
+        localStorage.setItem('grand_eclipse_egypt_board', JSON.stringify({
+          notepad: gameState.notepad,
+          strings: gameState.boardStrings
+        }));
+      } catch (e) {}
+    }
+
+    /* =========================================================================
+       11. PHASE 2 & 3: DISCUSSION, AI INTERROGATION & VOTING
+       ========================================================================= */
+    function startDiscussionPhase() {
+      if (gameState.phase !== 'investigation') return;
+      gameState.phase = 'discussion';
+      AudioEngine.setIntensity('tense');
+      AudioEngine.gong();
+      startPhaseTimer(90);
+
+      CHARACTERS.forEach(c => {
+        if (c.id !== gameState.playerCharId && !gameState.eliminatedIds.includes(c.id)) {
+          const allRoomIds = Object.keys(ROOMS);
+          const nextRoom = allRoomIds[Math.floor(Math.random() * allRoomIds.length)];
+          gameState.positions[c.id] = nextRoom;
+          gameState.detailedLogs.push({
+            id: `log-ai-${c.id}-${gameState.round}`,
+            time: `จบสำรวจรอบ ${gameState.round}`,
+            charId: c.id, room: nextRoom, realRoom: nextRoom,
+            tampered: false, revealed: false, round: gameState.round
+          });
+        }
+      });
+
+      addChatMessage(null, `🔔 เสียงฆ้องดังกังวาน — เข้าสู่ลานพิพากษารอบที่ ${gameState.round} ผู้เข้าพักทุกคนมารวมตัวกันที่ล็อบบี้อนูบิส`);
+
+      const aliveAIs = CHARACTERS.filter(c => c.id !== gameState.playerCharId && !gameState.eliminatedIds.includes(c.id));
+      aliveAIs.forEach(ai => {
+        const isKiller = ai.id === gameState.killerId;
+        let msg = '';
+        if (isKiller) {
+          const scapegoat = aliveAIs.find(o => o.id !== ai.id) || CHARACTERS[0];
+          msg = `ตอน ${gameState.murderTime} น. ฉันอยู่ในห้องพักตัวเองตลอด แต่ฉันว่า ${scapegoat.name} ดูมีพิรุธมากที่สุด!`;
+        } else {
+          const mySlot = gameState.timeline[ai.id].find(t => t.time === gameState.murderTime);
+          msg = `ฉันยืนยันได้ว่าตอน ${gameState.murderTime} น. ฉันอยู่ที่ ${ROOMS[mySlot.room].name} ตรวจสอบในบันทึกคีย์การ์ดได้เลย`;
+        }
+        addChatMessage(ai.id, msg);
+      });
+
+      document.getElementById('chat-phase-badge').textContent = 'เฟสประชุม (ซักถามได้)';
+      document.getElementById('btn-go-vote').classList.remove('hidden');
+      document.getElementById('btn-skip-vote').classList.add('hidden');
+
+      updateHUD();
+      renderTimeline();
+      renderVotingList();
+      switchTab('discussion');
+    }
+
+    function populateInterrogateSelect() {
+      const sel = document.getElementById('interrogate-target');
+      sel.innerHTML = CHARACTERS.filter(c => c.id !== gameState.playerCharId && !gameState.eliminatedIds.includes(c.id))
+        .map(c => `<option value="${c.id}">${c.avatar} ${c.name}</option>`).join('');
+    }
+
+    function addChatMessage(charId, text) {
+      gameState.chatMessages.push({
+        id: `msg-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+        charId, text
+      });
+      renderChat();
+    }
+
+    function renderChat() {
+      const box = document.getElementById('chat-messages');
+      box.innerHTML = gameState.chatMessages.map(m => {
+        if (!m.charId) {
+          return `<div class="text-center text-[11px] text-[#f2cc65] bg-[#d4af37]/10 py-1.5 px-3 rounded-lg border border-[#d4af37]/25">${m.text}</div>`;
+        }
+        const c = CHARACTERS.find(ch => ch.id === m.charId);
+        const isMe = m.charId === gameState.playerCharId;
+        return `
+          <div class="flex flex-col ${isMe ? 'items-end' : 'items-start'} animate-fade-in">
+            <div class="max-w-[85%] rounded-xl p-2.5 ${isMe ? 'bg-[#d4af37]/20 border border-[#f2cc65]/45' : 'bg-[#1c1610] border border-[#d4af37]/25'}">
+              <div class="flex items-center justify-between gap-3 mb-1">
+                <span class="text-xs font-bold text-[#f5ebd6]">${c.avatar} ${c.name}</span>
+                ${!isMe ? `<button onclick="pinChatToBoard('${m.id}')" class="text-[10px] px-1.5 py-0.5 rounded bg-[#0b0907] hover:bg-[#d4af37] hover:text-[#0b0907] text-[#f2cc65] border border-[#d4af37]/30 transition">📌 ปักหมุด</button>` : ''}
+              </div>
+              <p class="text-xs text-[#e2d5be] leading-relaxed">${m.text}</p>
+            </div>
+          </div>
+        `;
+      }).join('');
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function pinChatToBoard(msgId) {
+      const m = gameState.chatMessages.find(x => x.id === msgId);
+      if (!m || !m.charId) return;
+      const c = CHARACTERS.find(ch => ch.id === m.charId);
+      addCardToBoard({
+        id: `card-testimony-${m.id}`,
+        type: 'testimony',
+        title: `💬 คำให้การ: ${c.name}`,
+        subtitle: `ปักหมุดจากรอบ ${gameState.round}`,
+        body: `"${m.text}"`,
+        status: 'clue'
+      });
+      AudioEngine.pin();
+      showToast(`ปักหมุดคำให้การของ ${c.name} ขึ้นกระดานศิลาแล้ว`, 'success');
+    }
+
+    function askSuspect(topic) {
+      if (gameState.phase !== 'discussion') {
+        showToast('สามารถซักถามได้เฉพาะในเฟสประชุมเท่านั้น', 'error');
+        return;
+      }
+      const targetId = document.getElementById('interrogate-target').value;
+      const target = CHARACTERS.find(c => c.id === targetId);
+      if (!target) return;
+
+      const qText = {
+        alibi: `ถาม ${target.name}: "คุณอยู่ที่ไหนตอน 22:45–23:15 น.?"`,
+        floor3: `ถาม ${target.name}: "คุณเห็นใครแถวชั้น 3 บ้าง?"`,
+        suspect: `ถาม ${target.name}: "คุณสงสัยใครมากที่สุด?"`,
+        log: `ถาม ${target.name}: "อธิบายบันทึกคีย์การ์ดของคุณหน่อย"`
+      }[topic];
+
+      addChatMessage(gameState.playerCharId, qText);
+      AudioEngine.pin();
+
+      const isKiller = targetId === gameState.killerId;
+      const slot = gameState.timeline[targetId].find(t => t.time === gameState.murderTime);
+      let reply = '';
+
+      if (topic === 'alibi') {
+        reply = isKiller
+          ? `ฉันอยู่ใน ${ROOMS[target.room].name} ตลอดช่วง 22:45–23:15 น. ไม่ได้ออกไปไหนเลยจริงๆ!`
+          : `ช่วง ${gameState.murderTime} น. ฉันอยู่ที่ ${ROOMS[slot.room].name} แน่นอน มีบันทึกคีย์การ์ดยืนยันได้`;
+      } else if (topic === 'floor3') {
+        if (isKiller) {
+          reply = `ฉันไม่ได้ขึ้นไปชั้น 3 เลยจนถึง 23:30 น. ที่ทุกคนได้ยินเสียงกรีดร้อง`;
+        } else {
+          const killerObj = CHARACTERS.find(c => c.id === gameState.killerId);
+          reply = Math.random() > 0.4
+            ? `เหมือนฉันจะเห็นเงาคนคล้ายๆ ${killerObj.name} รีบเดินลงมาจากบันไดชั้น 3 นะ`
+            : `ฉันไม่ได้อยู่แถวชั้น 3 เลยไม่เห็นใครขึ้นไป แต่ลองตรวจเซิร์ฟเวอร์ที่ห้องควบคุมพลังงานดูสิ`;
+        }
+      } else if (topic === 'suspect') {
+        const others = CHARACTERS.filter(c => c.id !== targetId && !gameState.eliminatedIds.includes(c.id));
+        const pick = isKiller
+          ? others.find(o => o.id !== gameState.killerId)
+          : (Math.random() > 0.45 ? CHARACTERS.find(c => c.id === gameState.killerId) : others[0]);
+        reply = `ฉันว่า ${pick.name} น่าสงสัยที่สุด เพราะแรงจูงใจเรื่อง "${pick.motive}" มันชัดเจนมาก!`;
+      } else {
+        reply = isKiller
+          ? `คีย์การ์ดของฉันก็ปกติทุกอย่างนี่ ถ้ามันมีอะไรแปลกๆ ก็คงเป็นเพราะพายุทำให้ระบบรวนมากกว่า!`
+          : `บันทึกของฉันตรงไปตรงมาทุกบรรทัด ฉันไม่ได้ไปแตะต้องระบบเซิร์ฟเวอร์แน่นอน`;
+      }
+
+      setTimeout(() => addChatMessage(targetId, reply), 280);
+    }
+
+    /* =========================================================================
+       12. VOTING & WIN CONDITIONS
+       ========================================================================= */
+    function startVotingPhase() {
+      if (gameState.phase !== 'discussion') return;
+      if (phaseInterval) clearInterval(phaseInterval);
+      gameState.phase = 'voting';
+      AudioEngine.setIntensity('tense');
+      AudioEngine.vote();
+      document.getElementById('chat-phase-badge').textContent = 'เฟสโหวตจับกุม';
+      document.getElementById('btn-go-vote').classList.add('hidden');
+      document.getElementById('btn-skip-vote').classList.remove('hidden');
+      updateHUD();
+      renderVotingList();
+      showToast('เปิดตาชั่งอนูบิสแล้ว! เลือกชี้ตัวฆาตกรหรือกด Skip', 'info');
+    }
+
+    function renderVotingList() {
+      const list = document.getElementById('voting-list');
+      const canVote = gameState.phase === 'voting';
+
+      list.innerHTML = CHARACTERS.map(c => {
+        const isElim = gameState.eliminatedIds.includes(c.id);
+        return `
+          <div class="flex items-center justify-between p-2.5 rounded-xl border ${isElim ? 'bg-[#0b0907]/50 border-[#d4af37]/10 opacity-40' : 'bg-[#14100c] border-[#d4af37]/30'}">
+            <div class="flex items-center gap-2.5">
+              <span class="text-xl">${c.avatar}</span>
+              <div>
+                <div class="text-xs font-bold text-[#f5ebd6]">${c.name} ${c.id === gameState.playerCharId ? '(คุณ)' : ''}</div>
+                <div class="text-[10px] text-[#a8987e]">${isElim ? 'ถูกโหวตออกแล้ว' : c.roleTitle}</div>
+              </div>
+            </div>
+            ${!isElim && canVote ? `
+              <button onclick="castPlayerVote('${c.id}')" class="px-3 py-1.5 rounded-lg bg-[#991b1b] hover:bg-red-700 text-white text-xs font-bold border border-[#d4af37]/40 transition">
+                ชี้ตัว!
+              </button>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function castPlayerVote(targetId) {
+      if (gameState.phase !== 'voting') return;
+      AudioEngine.vote();
+
+      const votes = {};
+      const voteLog = [];
+
+      votes[targetId] = (votes[targetId] || 0) + 1;
+      const pName = CHARACTERS.find(c => c.id === gameState.playerCharId).name;
+      const tName = targetId === 'skip' ? 'ข้ามการโหวต' : CHARACTERS.find(c => c.id === targetId).name;
+      voteLog.push(`• ${pName} โหวต: <strong>${tName}</strong>`);
+
+      const aliveAIs = CHARACTERS.filter(c => c.id !== gameState.playerCharId && !gameState.eliminatedIds.includes(c.id));
+      const aliveAll = CHARACTERS.filter(c => !gameState.eliminatedIds.includes(c.id));
+
+      aliveAIs.forEach(ai => {
+        let pick = 'skip';
+        let reason = 'หลักฐานยังไม่พอ';
+        if (ai.id === gameState.killerId) {
+          const innocents = aliveAll.filter(x => x.id !== gameState.killerId);
+          pick = innocents[Math.floor(Math.random() * innocents.length)].id;
+          reason = 'ดูมีพิรุธและแรงจูงใจชัด';
+        } else {
+          const foundCount = gameState.clues.filter(c => c.found).length;
+          if (targetId !== 'skip' && Math.random() < 0.45) {
+            pick = targetId;
+            reason = 'เห็นด้วยกับข้อสันนิษฐาน';
+          } else if (foundCount >= 3 && Math.random() < 0.5) {
+            pick = gameState.killerId;
+            reason = 'เวลาใน Keycard Log ขัดแย้ง';
+          } else {
+            const cands = aliveAll.filter(x => x.id !== ai.id);
+            pick = Math.random() < 0.3 ? 'skip' : cands[Math.floor(Math.random() * cands.length)].id;
+            reason = pick === 'skip' ? 'ขอเก็บหลักฐานเพิ่ม' : 'สงสัยจากคำให้การ';
+          }
+        }
+        votes[pick] = (votes[pick] || 0) + 1;
+        const pickName = pick === 'skip' ? 'ข้ามการโหวต' : CHARACTERS.find(c => c.id === pick).name;
+        voteLog.push(`• ${ai.name} โหวต: <strong>${pickName}</strong> <span class="text-[#a8987e]">(${reason})</span>`);
+      });
+
+      let topId = 'skip';
+      let topCount = 0;
+      let tie = false;
+      Object.entries(votes).forEach(([id, cnt]) => {
+        if (cnt > topCount) { topCount = cnt; topId = id; tie = false; }
+        else if (cnt === topCount) tie = true;
+      });
+
+      let resultHtml = `<div class="space-y-1 text-xs bg-[#0b0907] p-3 rounded-xl border border-[#d4af37]/30">${voteLog.join('<br/>')}</div>`;
+
+      if (tie || topId === 'skip') {
+        resultHtml += `<p class="text-[#f2cc65] font-bold mt-2">ผลโหวตเสมอหรือข้ามการโหวต — ไม่มีใครถูกจับกุมในรอบนี้</p>`;
+        handleRoundEnd(resultHtml);
+      } else {
+        const accused = CHARACTERS.find(c => c.id === topId);
+        if (topId === gameState.killerId) {
+          endGame('guests', `🎉 ตาชั่งอนูบิสตัดสินความจริง! ${accused.avatar} ${accused.name} คือฆาตกรตัวจริง!`, resultHtml);
+        } else {
+          gameState.wrongVotes++;
+          gameState.eliminatedIds.push(topId);
+          resultHtml += `<p class="text-red-400 font-bold mt-2">❌ โหวตผิดตัว! ${accused.avatar} ${accused.name} เป็นผู้บริสุทธิ์ (โหวตผิด ${gameState.wrongVotes}/2)</p>`;
+          if (gameState.wrongVotes >= 2) {
+            endGame('killer', '🩸 โหวตผู้บริสุทธิ์ออกผิดตัวครบ 2 ครั้ง! ฆาตกรหลบหนีออกจากเกาะวิหารไปได้สำเร็จ...', resultHtml);
+          } else {
+            handleRoundEnd(resultHtml);
+          }
+        }
+      }
+    }
+
+    function handleRoundEnd(voteSummaryHtml) {
+      if (gameState.round >= gameState.maxRounds) {
+        endGame('killer', '🌅 ครบ 3 รอบแล้วและยังไม่สามารถจับฆาตกรได้ พายุทรายสงบลงและคนร้ายหลบหนีไปได้!', voteSummaryHtml);
+        return;
+      }
+
+      gameState.round++;
+      gameState.phase = 'investigation';
+      gameState.ap = gameState.maxAp;
+      gameState.skillUsedThisRound = false;
+      AudioEngine.setIntensity('normal');
+
+      populateInterrogateSelect();
+      updateHUD();
+      renderFloorMap();
+      renderVotingList();
+      startPhaseTimer(60);
+
+      openModal(
+        `⚖️ สรุปผลโหวตรอบที่ ${gameState.round - 1}`,
+        `${voteSummaryHtml}
+         <p class="text-xs text-[#cbbba0] mt-2">เข้าสู่ <strong>รอบที่ ${gameState.round}/${gameState.maxRounds}</strong> — ได้รับ 3 AP สำหรับสำรวจวิหารต่อ!</p>`,
+        `<button onclick="closeModal(); switchTab('map');" class="px-5 py-2 rounded-xl bg-gradient-to-r from-[#f2cc65] to-[#d4af37] text-[#0b0907] font-bold text-xs">ไปสำรวจต่อ →</button>`
+      );
+    }
+
+    function endGame(winner, headline, voteSummaryHtml) {
+      if (phaseInterval) clearInterval(phaseInterval);
+      gameState.phase = 'gameover';
+      AudioEngine.setIntensity('normal');
+      AudioEngine.gong();
+      updateHUD();
+
+      const killer = CHARACTERS.find(c => c.id === gameState.killerId);
+      const playerWon = (winner === 'guests' && gameState.playerRole !== 'killer') || (winner === 'killer' && gameState.playerRole === 'killer');
+
+      openModal(
+        playerWon ? '🏆 ไขคดีวิหารไอยคุปต์สำเร็จ!' : '💀 จบเกม — คำสาปกลืนกินความจริง',
+        `${voteSummaryHtml}
+         <div class="p-4 rounded-xl bg-[#0b0907] border ${winner === 'guests' ? 'border-[#14b8a6]' : 'border-red-500'} space-y-2 mt-3">
+           <div class="font-bold text-base ${winner === 'guests' ? 'text-[#14b8a6]' : 'text-red-400'}">${headline}</div>
+           <hr class="border-[#d4af37]/25" />
+           <div class="text-xs space-y-1 text-[#f5ebd6]">
+             <div>🔪 <strong>ฆาตกรตัวจริง:</strong> ${killer.avatar} ${killer.name} (${killer.roleTitle})</div>
+             <div>🩸 <strong>แรงจูงใจ:</strong> ${killer.motive}</div>
+             <div>🗡️ <strong>อาวุธสังหาร:</strong> ${gameState.weapon.name}</div>
+             <div>⏳ <strong>เวลาลงมือ:</strong> ${gameState.murderTime} น. ที่ Penthouse 301 (วิหารสุริยุปราคา)</div>
+             <div>🚨 <strong>จุดจับพิรุธ:</strong> ฆาตกรแอบปลอม Keycard Log ช่วง ${gameState.murderTime} น. และหนีออกทางระเบียงจันทรา</div>
+           </div>
+         </div>`,
+        `<button onclick="closeModal(); backToLobby();" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#f2cc65] to-[#d4af37] text-[#0b0907] font-bold text-sm">🔄 เล่นรอบใหม่ (สุ่มคดีใหม่)</button>`
+      );
+    }
+
+    /* =========================================================================
+       13. UI HELPERS (MODAL, TOAST, RESTART)
+       ========================================================================= */
+    function openModal(title, bodyHtml, footerHtml) {
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('modal-body').innerHTML = bodyHtml;
+      document.getElementById('modal-footer').innerHTML = footerHtml;
+      const modal = document.getElementById('custom-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('custom-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function showToast(msg, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const colors = {
+        info: 'bg-[#1c1610] border-[#d4af37]/70 text-[#f5ebd6]',
+        success: 'bg-[#0d2421] border-[#14b8a6] text-teal-100',
+        error: 'bg-[#2a0f0f] border-red-500 text-red-100'
+      };
+      const el = document.createElement('div');
+      el.className = `pointer-events-auto px-4 py-2.5 rounded-xl border text-xs font-semibold shadow-2xl animate-fade-in ${colors[type]}`;
+      el.textContent = msg;
+      container.appendChild(el);
+      setTimeout(() => el.remove(), 3200);
+    }
+
+    function confirmRestart() {
+      openModal(
+        'เริ่มการสืบสวนใหม่?',
+        '<p>คุณต้องการกลับไปหน้า Lobby เพื่อเลือกตัวละครและสุ่มคดีใหม่ใช่หรือไม่?</p>',
+        `<button onclick="closeModal()" class="px-4 py-2 rounded-lg bg-[#1c1610] border border-[#d4af37]/30 text-[#cbbba0] text-xs font-semibold">ยกเลิก</button>
+         <button onclick="closeModal(); backToLobby();" class="px-4 py-2 rounded-lg bg-[#991b1b] text-white text-xs font-bold">ยืนยัน เริ่มใหม่</button>`
+      );
+    }
+
+    function backToLobby() {
+      if (phaseInterval) clearInterval(phaseInterval);
+      AudioEngine.setIntensity('normal');
+      document.getElementById('game-screen').classList.add('hidden');
+      document.getElementById('game-screen').classList.remove('flex');
+      document.getElementById('lobby-screen').classList.remove('hidden');
+    }
+
+    window.onload = initLobby;
+  </script>
+</body>
+</html>
